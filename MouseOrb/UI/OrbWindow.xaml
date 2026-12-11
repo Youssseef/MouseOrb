@@ -1,0 +1,96 @@
+<Window x:Class="MouseOrb.UI.OrbWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        Width="560" Height="560"
+        IsHitTestVisible="True"
+        FontFamily="{StaticResource VisionFontFamily}">
+
+    <Canvas x:Name="RootCanvas" Width="560" Height="560" Background="Transparent" MouseLeftButtonDown="RootCanvas_MouseLeftButtonDown" FlowDirection="LeftToRight">
+        <!-- Liquid Glass Atmospheric Volumetric Backdrop Scrim -->
+        <Ellipse x:Name="VolumetricBackdrop" Width="440" Height="440" Canvas.Left="60" Canvas.Top="60" IsHitTestVisible="False" Opacity="0">
+            <Ellipse.Fill>
+                <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                    <GradientStop Color="#60040712" Offset="0.0"/>
+                    <GradientStop Color="#38060A18" Offset="0.55"/>
+                    <GradientStop Color="#00000000" Offset="1.0"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- Circular Planetary Satellite Nodes Layer -->
+        <Canvas x:Name="WheelCanvas" Width="560" Height="560" Canvas.Left="0" Canvas.Top="0"
+                RenderTransformOrigin="0.5,0.5">
+            <Canvas.RenderTransform>
+                <ScaleTransform x:Name="WheelScale" ScaleX="0" ScaleY="0"/>
+            </Canvas.RenderTransform>
+        </Canvas>
+
+        <!-- The Central Sun: Apple Vision Pro Frosted Glass Core -->
+        <Border x:Name="CenterHub"
+                Width="120" Height="120"
+                Canvas.Left="220" Canvas.Top="220"
+                CornerRadius="60"
+                Background="#A60A0F1D"
+                BorderThickness="1.2"
+                BorderBrush="#55FFFFFF"
+                RenderTransformOrigin="0.5,0.5"
+                Cursor="Arrow">
+            <Border.Effect>
+                <DropShadowEffect x:Name="HubShadow" BlurRadius="26" ShadowDepth="3" Color="#000000" Opacity="0.60"/>
+            </Border.Effect>
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="CenterScale" ScaleX="0" ScaleY="0"/>
+            </Border.RenderTransform>
+            
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <!-- Center Icon Host (Brand Emblem when idle, Vector Path when hovered) -->
+                <ContentControl x:Name="CenterIconHost" HorizontalAlignment="Center" Width="22" Height="22" Margin="0,0,0,1" FlowDirection="LeftToRight"/>
+                
+                <!-- Equator Stepper Row: Flanking Chevrons + Title -->
+                <Grid HorizontalAlignment="Center" Margin="0,1,0,1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Prev Workspace Chevron (Pure Vector Glyph, Zero Circle Background) -->
+                    <Border x:Name="PrevWorkspaceBtn" Grid.Column="0" Width="12" Height="14"
+                            Background="Transparent"
+                            Cursor="Hand" ToolTip="Previous Workspace (Scroll Up)" VerticalAlignment="Center" Margin="0,0,3,0">
+                        <ContentControl x:Name="PrevChevronHost" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    </Border>
+
+                    <!-- Workspace / Action Title -->
+                    <TextBlock x:Name="CenterTitle" Grid.Column="1"
+                               Text="Workspace" FontSize="11" FontWeight="Bold"
+                               Foreground="#FFFFFF"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" TextAlignment="Center"
+                               MaxWidth="70"/>
+
+                    <!-- Next Workspace Chevron (Pure Vector Glyph, Zero Circle Background) -->
+                    <Border x:Name="NextWorkspaceBtn" Grid.Column="2" Width="12" Height="14"
+                            Background="Transparent"
+                            Cursor="Hand" ToolTip="Next Workspace (Scroll Down)" VerticalAlignment="Center" Margin="3,0,0,0">
+                        <ContentControl x:Name="NextChevronHost" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    </Border>
+                </Grid>
+
+                <!-- Action Shortcut / Subtitle (Clean Typography) -->
+                <TextBlock x:Name="CenterSub"
+                           Text="7 Actions" FontSize="9" FontWeight="Normal"
+                           Foreground="#94A3B8"
+                           HorizontalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           MaxWidth="82"
+                           Margin="0,1,0,0"/>
+            </StackPanel>
+        </Border>
+    </Canvas>
+</Window>

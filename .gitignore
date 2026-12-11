@@ -1,0 +1,25 @@
+# Visual Studio / .NET Build Artifacts
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Logs & Temp files
+*.log
+*.tmp
+build_errors.txt
+tmp_out.txt
+
+# OS Generated
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+# Video Generation & Showcase Artifacts
+brag-output/
+
+# Release Archives & Local Exports
+*.zip
+dist/

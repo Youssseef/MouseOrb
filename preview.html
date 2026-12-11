@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MouseOrb — Celestial Precision Edition</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@400;700&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      background: #080D1A;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Minimalist Dark Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .font-editorial-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Master Vision Glass Shell */
+    .vision-surface {
+      background: rgba(8, 13, 26, 0.85);
+      backdrop-filter: blur(50px) saturate(190%);
+      -webkit-backdrop-filter: blur(50px) saturate(190%);
+      border: 1.2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.25),
+        0 30px 80px -10px rgba(0, 0, 0, 0.8),
+        0 0 60px rgba(124, 58, 237, 0.25);
+    }
+
+    /* Planetary Floating Satellite Node (Pure Apple Vision Pro Frosted Glass) */
+    .planet-disc {
+      background: rgba(14, 18, 28, 0.85);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .planet-disc-active {
+      background: rgba(22, 28, 42, 0.94);
+      border: 1.6px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 0 20px var(--glow-color, #7C3AED),
+        0 12px 28px rgba(0, 0, 0, 0.7);
+      transform: scale(1.15);
+    }
+
+    /* Central Sun Core (Refined Apple Vision Pro Glass, Softened Glow) */
+    .central-sun {
+      background: rgba(9, 13, 24, 0.95);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.3),
+        0 0 22px rgba(124, 58, 237, 0.22);
+    }
+
+    /* Refined Vision Pill Button */
+    .vision-pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.25);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vision-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .vision-pill-btn-active {
+      background: rgba(34, 211, 238, 0.18) !important;
+      border-color: rgba(34, 211, 238, 0.55) !important;
+      color: #22D3EE !important;
+      font-weight: 700;
+    }
+
+    @keyframes subtleDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(0.8deg); }
+    }
+
+    .animate-drift {
+      animation: subtleDrift 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#080D1A] flex flex-col items-center justify-center p-4 selection:bg-[#7C3AED]/30">
+
+  <!-- Ambient Volumetric Cosmic Atmosphere -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 left-1/4 w-[600px] h-[600px] bg-[#7C3AED]/15 rounded-full blur-[140px]"></div>
+    <div class="absolute bottom-[-100px] right-1/4 w-[550px] h-[550px] bg-[#22D3EE]/12 rounded-full blur-[140px]"></div>
+  </div>
+
+  <!-- Studio Floating Vision Container -->
+  <div class="relative w-full max-w-[1040px] h-[740px] vision-surface rounded-[36px] p-8 flex flex-col justify-between z-10 animate-drift">
+
+    <!-- Top Navigation Bar -->
+    <div class="w-full flex items-center justify-between pb-4 border-b border-white/10">
+      
+      <!-- Official MouseOrb Brand Lockup (Vector) -->
+      <div class="flex items-center gap-3.5">
+        <!-- Official Vector Emblem -->
+        <div class="w-10 h-10 rounded-full flex items-center justify-center relative cursor-pointer hover:scale-105 transition-transform" title="MouseOrb Official Emblem">
+          <svg class="w-10 h-10" viewBox="300 200 480 470" fill="none">
+            <!-- Violet Gravitational Crescent -->
+            <path d="M418.739 313.077C421.247 313.314 425.877 314.784 427.273 316.826C433.578 326.032 420.228 336.024 415.854 342.644C411.471 349.279 407.436 355.012 403.993 361.433C394.859 378.358 389.01 396.858 386.758 415.958C381.825 457.547 394.407 497.276 420.168 529.948C445.332 562.106 482.358 582.814 522.929 587.426C530.788 593.059 531.426 603.821 520.872 606.511C501.58 606.455 471.976 595.21 455.346 585.698C414.537 562.321 384.617 523.772 372.095 478.44C360.137 434.045 366.353 386.717 389.363 346.913C394.896 337.296 405.543 321.999 414.379 314.676C415.133 314.051 417.669 313.366 418.739 313.077Z" fill="#7C3AED"/>
+            <!-- Cyan Velocity Rail -->
+            <path d="M725.772 317.076C734.557 316.476 736.702 321.521 740.401 328.541C747.442 341.893 753.244 356.239 757.395 370.759C774.128 428.787 766.948 491.097 737.451 543.798C712.999 587.359 675.066 621.805 629.357 641.962C617.64 647.104 606.37 650.71 594.109 654.168C586.552 654.875 580.075 649.426 582.518 641.474C584.514 634.954 593.714 634.322 599.544 632.414C607.99 629.636 616.291 626.416 624.402 622.777C674.828 599.803 714.064 557.747 733.487 505.853C751.402 458.512 751.141 406.212 732.751 359.052C730.336 352.726 727.377 346.554 724.404 340.39C721.802 334.99 716.335 329.323 719.211 322.775C720.569 319.682 722.835 318.331 725.772 317.076Z" fill="#22D3EE"/>
+            <!-- Cyan Satellite Planet Node -->
+            <path d="M694.083 264.006C706.81 261.901 718.829 270.529 720.9 283.26C722.97 295.991 714.311 307.985 701.575 310.024C688.886 312.055 676.945 303.434 674.879 290.751C672.818 278.067 681.408 266.104 694.083 264.006Z" fill="#22D3EE"/>
+            <!-- White Specular Ribbon Arrow -->
+            <path d="M519.867 207.785C549.246 202.86 581.936 208.738 609.795 217.94C621.134 221.685 678.043 238.794 670.408 257.387C664.823 270.98 649.894 258.29 642.642 254.03C634.932 249.502 626.951 245.448 618.748 241.892C571.699 221.245 513.818 221.274 466.141 239.953C414.5 260.759 373.012 300.896 350.514 351.824C328.836 401.428 327.869 457.635 347.829 507.955C368.052 559.804 408.069 601.478 459.054 623.791C479.566 632.693 501.422 638.105 523.72 639.798C529.136 640.185 536.074 640.738 541.104 638.691C546.274 636.592 550.364 632.483 552.44 627.304C556.6 616.956 551.114 608.077 547.019 598.547L503.874 496.402C492.936 505.431 484.955 517.744 473.489 526.222C466.676 531.258 455.876 529.798 450.083 524.026C446.258 520.216 444.253 515.086 444.522 509.644C444.398 448.443 444.518 387.24 444.518 326.039C444.518 318.106 443.024 300.523 447.938 294.715C463.466 276.378 478.337 296.606 489.012 306.696C532.525 347.664 576.31 388.353 619.651 429.502C627.93 437.364 631.748 449.807 622.633 458.776C615.104 466.205 603.309 464.495 593.411 464.477L564.552 464.341C567.335 469.451 571.346 480.169 573.784 486.129L589.786 524.834C592.313 530.892 595.138 538.647 598.465 544.173C606.394 557.361 625.053 560.375 637.761 552.593C679.628 526.961 698.658 463.851 693.474 418.192C689.081 376.4 667.886 338.192 634.75 312.349C603.499 287.179 563.514 275.485 523.622 279.849C513.553 280.869 505.023 282.925 495.266 285.189C490.426 286.31 484.991 281.506 484.61 276.323C483.914 267.687 492.463 265.596 499.156 263.979C556.032 250.252 613.22 265.657 656.392 304.997C691.445 336.384 712.226 380.68 713.957 427.703C716.037 474.556 698.141 519.109 666.476 553.251C654.526 566.139 641.939 575.599 623.424 576.279C572.394 577.776 560.914 506.787 546.623 471.761C541.793 459.915 548.526 446.771 561.532 445.314C576.669 443.618 592.545 445.105 607.748 445.037C602.127 440.25 595.831 433.951 590.349 428.753L463.601 309.331C464.066 317.549 463.782 327.997 463.777 336.418C463.755 393.955 464.491 451.512 463.731 509.044C474.044 498.817 486.566 477.674 502.734 476.523C519.672 475.4 524.018 493.232 529.248 505.671L559.694 578.169C564.138 588.617 571.969 604.616 573.658 615.681C575.143 625.425 570.005 639.338 563.254 646.55C519.59 693.206 418.568 628.968 385.222 597.845C341.342 556.446 315.683 499.331 313.869 439.034C311.894 380.116 335.458 321.506 375.65 278.682C411.55 240.029 465.917 209.494 519.867 207.785Z" fill="white"/>
+          </svg>
+        </div>
+
+        <!-- Typography: Sans "Mouse" + Editorial Serif "Orb" -->
+        <div class="flex items-baseline">
+          <span class="text-lg font-extrabold tracking-tight text-white">Mouse</span>
+          <span class="text-xl font-bold font-editorial-serif text-white tracking-tight ml-[1px]">Orb</span>
+        </div>
+      </div>
+
+      <!-- Segmented Profile Control -->
+      <div id="profile-pills-host" class="flex items-center bg-black/40 p-1 rounded-full border border-white/10 gap-1">
+      </div>
+
+      <!-- Live Hook State -->
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse"></span>
+        Hook Active
+      </div>
+    </div>
+
+    <!-- Center Stage: Pure Solar System Minimalist Architecture (Zero Orbit Rail Lines) -->
+    <div class="relative w-full max-w-[680px] h-[480px] my-auto mx-auto flex items-center justify-center">
+      
+      <!-- The Central Sun: Apple Vision Pro Frosted Glass Core -->
+      <div id="central-sun-hub" class="central-sun z-20 w-[220px] h-[220px] rounded-full flex flex-col items-center justify-center text-center p-5 cursor-default transition-all duration-300">
+        
+        <!-- Clean Category Subheader (No Pill Badge) -->
+        <span id="sun-category-text" class="text-cyan-300 text-[9px] font-mono tracking-wider uppercase mb-1">SYSTEM SHORTCUT</span>
+
+        <!-- Center Icon Host -->
+        <div id="sun-icon-host" class="w-6 h-6 my-1 flex items-center justify-center text-white">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Action Headline -->
+        <h2 id="sun-title" class="text-lg font-extrabold tracking-tight text-white leading-snug max-w-[170px] truncate">
+          Capture Screen
+        </h2>
+
+        <!-- Description -->
+        <p id="sun-desc" class="text-[10px] text-slate-400 mt-0.5 max-w-[150px] truncate leading-tight">
+          Region screenshot clip.
+        </p>
+
+        <!-- Clean Trigger Text & Customize (Zero Badges) -->
+        <div class="mt-2 flex items-center gap-2">
+          <span id="sun-hotkey" class="text-xs font-semibold text-cyan-300">Win + Shift + S</span>
+          <button onclick="alert('Customize action')" class="vision-pill-btn px-2.5 py-0.5 rounded-full text-white text-[10px]">Edit</button>
+        </div>
+      </div>
+
+      <!-- Planetary Satellite Nodes (Dynamically positioned around orbit radius = 195px) -->
+      <div id="planetary-satellites-host" class="absolute inset-0 pointer-events-auto">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+    <!-- Bottom Vision Control Bar -->
+    <div class="w-full pt-4 border-t border-white/10 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-4">
+      
+      <!-- Hold Sensitivity & Trigger Button Selection -->
+      <div class="flex items-center gap-6">
+        <!-- Hold Slider -->
+        <div class="flex items-center gap-3">
+          <span class="text-slate-400 font-bold text-[10px] uppercase tracking-wider">HOLD SENSITIVITY</span>
+          <input type="range" min="200" max="800" step="20" value="380" oninput="updateSensitivity(this.value)" class="w-24 accent-[#22D3EE] bg-white/10 h-1 rounded-lg appearance-none cursor-pointer">
+          <span id="sens-val" class="font-bold text-white text-[11px] font-mono">380 ms</span>
+        </div>
+
+        <!-- Trigger Dropdown Selector -->
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 font-bold text-[10px] uppercase tracking-wider">TRIGGER:</span>
+          <div class="relative">
+            <select id="trigger-select" onchange="setTrigger(this.value)" class="appearance-none bg-[#161B2E] border border-white/20 hover:border-cyan-400 text-white text-[11px] font-semibold rounded-xl pl-3 pr-8 py-1.5 focus:outline-none focus:border-cyan-400 cursor-pointer shadow-lg transition-colors">
+              <option value="Right">Right-Click Hold</option>
+              <option value="Middle">Middle-Click Hold</option>
+              <option value="Left">Left-Click Hold</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="alert('Factory defaults restored')" class="vision-pill-btn px-3.5 py-1.5 rounded-full text-[#FB7185] bg-rose-500/10 border-rose-500/20 text-[11px]">
+          Reset Defaults
+        </button>
+        <button onclick="alert('Export profile payload created')" class="vision-pill-btn px-3.5 py-1.5 rounded-full text-white text-[11px]">
+          Export Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PROFILES = [
+      {
+        name: "General",
+        items: [
+          { label: "Snip", icon: "screenshot", cat: "SYSTEM SHORTCUT", desc: "Region screenshot clip.", hotkey: "Win + Shift + S", color: "#22D3EE" },
+          { label: "Copy", icon: "copy", cat: "CLIPBOARD", desc: "Copy focused item to clipboard.", hotkey: "Ctrl + C", color: "#7C3AED" },
+          { label: "Paste", icon: "paste", cat: "CLIPBOARD", desc: "Paste clipboard contents.", hotkey: "Ctrl + V", color: "#6366F1" },
+          { label: "Mute", icon: "mute", cat: "MEDIA CONTROL", desc: "Toggle master audio mute.", hotkey: "Audio Mute", color: "#F59E0B" },
+          { label: "Desktop", icon: "desktop", cat: "WINDOW SYSTEM", desc: "Show desktop workspace.", hotkey: "Win + D", color: "#10B981" },
+          { label: "Settings", icon: "settings", cat: "APPLICATION", desc: "Open Windows settings app.", hotkey: "Win + I", color: "#EC4899" },
+          { label: "Task Mgr", icon: "taskmgr", cat: "DIAGNOSTICS", desc: "Launch Windows Task Manager.", hotkey: "Ctrl+Shift+Esc", color: "#F43F5E" },
+          { label: "Lock", icon: "lock", cat: "SYSTEM SECURITY", desc: "Lock current user session.", hotkey: "Win + L", color: "#14B8A6" }
+        ]
+      },
+      {
+        name: "Dev Tools",
+        items: [
+          { label: "Terminal", icon: "taskmgr", cat: "DEVELOPER", desc: "Open Windows Terminal.", hotkey: "Ctrl + `", color: "#22D3EE" },
+          { label: "Format", icon: "settings", cat: "CODE STYLE", desc: "Format document with Prettier.", hotkey: "Shift+Alt+F", color: "#7C3AED" },
+          { label: "Find All", icon: "search", cat: "NAVIGATION", desc: "Search across entire project.", hotkey: "Ctrl+Shift+F", color: "#10B981" },
+          { label: "Git Graph", icon: "layers", cat: "VERSION CONTROL", desc: "Open Git history timeline.", hotkey: "Alt + G", color: "#F59E0B" },
+          { label: "Undo", icon: "undo", cat: "EDITING", desc: "Undo last editor operation.", hotkey: "Ctrl + Z", color: "#F43F5E" },
+          { label: "Explorer", icon: "folder", cat: "FILE SYSTEM", desc: "Focus file tree explorer.", hotkey: "Ctrl+Shift+E", color: "#6366F1" }
+        ]
+      },
+      {
+        name: "Media Suite",
+        items: [
+          { label: "Play/Pause", icon: "play_pause", cat: "MEDIA PLAYBACK", desc: "Toggle audio/video playback.", hotkey: "Media Play", color: "#10B981" },
+          { label: "Vol Up", icon: "volume_up", cat: "AUDIO SYSTEM", desc: "Increase audio output level.", hotkey: "Volume Up", color: "#22D3EE" },
+          { label: "Vol Down", icon: "volume_down", cat: "AUDIO SYSTEM", desc: "Decrease audio output level.", hotkey: "Volume Down", color: "#7C3AED" },
+          { label: "Mute", icon: "mute", cat: "AUDIO SYSTEM", desc: "Toggle audio output silence.", hotkey: "Mute Audio", color: "#F43F5E" }
+        ]
+      }
+    ];
+
+    const SVG_ICONS = {
+      screenshot: '<path d="M3 7V5a2 2 0 0 1 2-2h2 M17 3h2a2 2 0 0 1 2 2v2 M21 17v2a2 2 0 0 1-2 2h-2 M7 21H5a2 2 0 0 1-2-2v-2 M8 12h8 M12 8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      copy: '<path d="M8 8h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M4 16H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      paste: '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2 M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z M9 12h6 M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      mute: '<path d="M11 5L6 9H2v6h4l5 4V5z M22 9l-6 6 M16 9l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      volume_up: '<path d="M11 5L6 9H2v6h4l5 4V5z M15.54 8.46a5 5 0 0 1 0 7.07 M19.07 4.93a10 10 0 0 1 0 14.14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      volume_down: '<path d="M11 5L6 9H2v6h4l5 4V5z M15.54 8.46a5 5 0 0 1 0 7.07" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      play_pause: '<path d="M5 4l10 8-10 8V4z M19 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      desktop: '<path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5z M8 21h8 M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      settings: '<circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.8"/>',
+      taskmgr: '<path d="M4 4h16v16H4z M9 9h6v6H9z M9 1v3 M15 1v3 M9 20v3 M15 20v3 M20 9h3 M20 15h3 M1 9h3 M1 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      lock: '<path d="M7 11V7a5 5 0 0 1 10 0v4 M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M12 15v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      search: '<path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      folder: '<path d="M4 4h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      undo: '<path d="M3 7v6h6 M3 13L9.5 6.5a9 9 0 1 1-2.2 10.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      layers: '<path d="M12 2L2 7l10 5 10-5-10-5z M2 17l10 5 10-5 M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      zap: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/>'
+    };
+
+    let activeProfileIndex = 0;
+    let hoveredItemIndex = 0;
+    let currentTrigger = "Right";
+
+    function renderProfiles() {
+      const host = document.getElementById("profile-pills-host");
+      if (!host) return;
+      host.innerHTML = "";
+      PROFILES.forEach((p, idx) => {
+        const isActive = (idx === activeProfileIndex);
+        const pill = document.createElement("div");
+        pill.className = `flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-all ${
+          isActive ? "bg-white/20 text-white border border-white/30 shadow-md" : "text-slate-400 hover:text-white hover:bg-white/10 border border-transparent"
+        }`;
+        pill.onclick = () => switchProfile(idx);
+
+        const nameSpan = document.createElement("span");
+        nameSpan.innerText = p.name;
+        pill.appendChild(nameSpan);
+
+        if (PROFILES.length > 1) {
+          const delBtn = document.createElement("button");
+          delBtn.className = "w-3.5 h-3.5 rounded-full hover:bg-rose-500/30 text-rose-300 text-[9px] flex items-center justify-center transition-colors ml-1";
+          delBtn.innerText = "✕";
+          delBtn.title = `Delete ${p.name}`;
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            deleteProfile(idx);
+          };
+          pill.appendChild(delBtn);
+        }
+
+        host.appendChild(pill);
+      });
+
+      const addBtn = document.createElement("button");
+      addBtn.className = "w-6 h-6 rounded-full text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 text-xs font-bold flex items-center justify-center transition-all ml-1";
+      addBtn.innerText = "+";
+      addBtn.title = "Create New Workspace";
+      addBtn.onclick = addProfile;
+      host.appendChild(addBtn);
+    }
+
+    function deleteProfile(idx) {
+      if (PROFILES.length <= 1) return;
+      if (confirm(`Are you sure you want to delete the "${PROFILES[idx].name}" workspace?`)) {
+        PROFILES.splice(idx, 1);
+        activeProfileIndex = Math.min(activeProfileIndex, PROFILES.length - 1);
+        renderProfiles();
+        switchProfile(activeProfileIndex);
+      }
+    }
+
+    function addProfile() {
+      const newName = `Workspace ${PROFILES.length + 1}`;
+      PROFILES.push({
+        name: newName,
+        items: [
+          { label: "Copy", icon: "copy", cat: "CLIPBOARD", desc: "Copy focused item.", hotkey: "Ctrl + C", color: "#22D3EE" },
+          { label: "Paste", icon: "paste", cat: "CLIPBOARD", desc: "Paste clipboard contents.", hotkey: "Ctrl + V", color: "#6366F1" },
+          { label: "Snip", icon: "screenshot", cat: "SYSTEM SHORTCUT", desc: "Region screenshot.", hotkey: "Win+Shift+S", color: "#10B981" },
+          { label: "Mute", icon: "mute", cat: "MEDIA CONTROL", desc: "Toggle audio mute.", hotkey: "Audio Mute", color: "#F59E0B" }
+        ]
+      });
+      activeProfileIndex = PROFILES.length - 1;
+      renderProfiles();
+      switchProfile(activeProfileIndex);
+    }
+
+    function renderPlanets() {
+      const container = document.getElementById("planetary-satellites-host");
+      container.innerHTML = "";
+      const profile = PROFILES[activeProfileIndex];
+      const count = profile.items.length;
+      const radius = 195;
+      const centerX = 340;
+      const centerY = 240;
+
+      profile.items.forEach((item, idx) => {
+        const angleDeg = -90 + (idx * (360 / count));
+        const rad = angleDeg * Math.PI / 180;
+        const x = centerX + radius * Math.cos(rad);
+        const y = centerY + radius * Math.sin(rad);
+
+        const isHovered = (idx === hoveredItemIndex);
+
+        const node = document.createElement("div");
+        node.className = `absolute flex flex-col items-center cursor-pointer transition-transform duration-200`;
+        node.style.left = `${x - 24}px`;
+        node.style.top = `${y - 24}px`;
+        node.style.setProperty("--glow-color", item.color);
+
+        node.innerHTML = `
+          <div class="planet-disc ${isHovered ? 'planet-disc-active' : ''} w-12 h-12 rounded-full flex items-center justify-center text-white" style="color: ${isHovered ? item.color : '#FFFFFF'}">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+              ${SVG_ICONS[item.icon] || SVG_ICONS['screenshot']}
+            </svg>
+          </div>
+          <span class="text-[9px] font-semibold mt-1 tracking-tight ${isHovered ? 'text-white font-bold' : 'text-slate-300'}">
+            ${item.label}
+          </span>
+        `;
+
+        node.addEventListener("mouseenter", () => {
+          hoveredItemIndex = idx;
+          updateCentralSun(item);
+          renderPlanets();
+        });
+
+        container.appendChild(node);
+      });
+    }
+
+    function updateCentralSun(item) {
+      const hub = document.getElementById("central-sun-hub");
+      hub.style.setProperty("--sun-glow", item.color);
+
+      document.getElementById("sun-category-text").innerText = item.cat;
+      document.getElementById("sun-category-text").style.color = item.color;
+
+      document.getElementById("sun-icon-host").innerHTML = `
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" style="color: ${item.color}">
+          ${SVG_ICONS[item.icon] || SVG_ICONS['screenshot']}
+        </svg>
+      `;
+
+      document.getElementById("sun-title").innerText = item.label;
+      document.getElementById("sun-desc").innerText = item.desc;
+      document.getElementById("sun-hotkey").innerText = item.hotkey;
+    }
+
+    function switchProfile(idx) {
+      activeProfileIndex = idx;
+      hoveredItemIndex = 0;
+      renderProfiles();
+      const item = PROFILES[activeProfileIndex].items[0];
+      updateCentralSun(item);
+      renderPlanets();
+    }
+
+    function setTrigger(trigger) {
+      currentTrigger = trigger;
+      const select = document.getElementById("trigger-select");
+      if (select) select.value = trigger;
+    }
+
+    function updateSensitivity(val) {
+      document.getElementById("sens-val").innerText = `${val} ms`;
+    }
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderProfiles();
+      const initialItem = PROFILES[0].items[0];
+      updateCentralSun(initialItem);
+      renderPlanets();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MouseOrb — Master Product Specification & PRD</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080D1A;
+    --surface: rgba(255,255,255,0.035);
+    --surface-2: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --border-2: rgba(255,255,255,0.16);
+    --text: #F1F5F9;
+    --text-muted: rgba(241,245,249,0.55);
+    --accent: #4F9CF9;
+    --accent-soft: rgba(79,156,249,0.15);
+    --nebula: #7C3AED;
+    --nebula-soft: rgba(124,58,237,0.18);
+    --aurora: #22D3EE;
+    --aurora-soft: rgba(34,211,238,0.15);
+    --green: #34D399;
+    --green-soft: rgba(52,211,153,0.15);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251,191,36,0.15);
+    --red: #F87171;
+    --red-soft: rgba(248,113,113,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 65% 45% at 85% 10%, rgba(124,58,237,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 10% 85%, rgba(34,211,238,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 24px 140px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--nebula-soft);
+    border: 1px solid rgba(124,58,237,0.3);
+    color: #A78BFA;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--aurora);
+    box-shadow: 0 0 10px var(--aurora);
+  }
+
+  h1 {
+    font-size: clamp(38px, 5.5vw, 58px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #FFFFFF 40%, rgba(255,255,255,0.6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 680px;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 28px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-label {
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .meta-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 56px 0;
+  }
+
+  .section {
+    margin-bottom: 60px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .section-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--aurora);
+    background: var(--surface-2);
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(16px);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover { 
+    border-color: var(--border-2); 
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .tag-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(79,156,249,0.25); }
+  .tag-purple { background: var(--nebula-soft); color: #C4B5FD; border: 1px solid rgba(124,58,237,0.25); }
+  .tag-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
+  .tag-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(251,191,36,0.25); }
+  .tag-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
+  .tag-cyan { background: var(--aurora-soft); color: var(--aurora); border: 1px solid rgba(34,211,238,0.25); }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .spec-table th {
+    text-align: right;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .spec-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  .spec-table td:first-child {
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .spec-table tr:last-child td { border-bottom: none; }
+
+  .roadmap {
+    position: relative;
+    padding-right: 32px;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    right: 7px;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .roadmap-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    right: -29px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--bg);
+  }
+
+  .roadmap-item.v1::before { border-color: var(--green); box-shadow: 0 0 12px rgba(52,211,153,0.5); }
+  .roadmap-item.v2::before { border-color: var(--amber); box-shadow: 0 0 12px rgba(251,191,36,0.4); }
+  .roadmap-item.v3::before { border-color: var(--accent); box-shadow: 0 0 12px rgba(79,156,249,0.4); }
+
+  .roadmap-version {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .roadmap-item.v1 .roadmap-version { color: var(--green); }
+  .roadmap-item.v2 .roadmap-version { color: var(--amber); }
+  .roadmap-item.v3 .roadmap-version { color: var(--accent); }
+
+  .roadmap-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+  }
+
+  ul.spec-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  ul.spec-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  ul.spec-list li::before {
+    content: '—';
+    color: var(--aurora);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .callout {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    margin-bottom: 16px;
+  }
+
+  .callout.warning { border-color: rgba(251,191,36,0.3); background: var(--amber-soft); }
+  .callout.info { border-color: rgba(34,211,238,0.3); background: var(--aurora-soft); }
+  .callout.critical { border-color: rgba(248,113,113,0.3); background: var(--red-soft); }
+
+  .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .callout-text { font-size: 14px; color: var(--text); line-height: 1.65; }
+  .callout-text strong { color: #FFFFFF; font-weight: 600; }
+
+  .orb-diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+  }
+
+  .orb-visual {
+    position: relative;
+    width: 220px;
+    height: 220px;
+  }
+
+  .orb-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(79,156,249,0.2);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .orb-ring-1 { width: 70px; height: 70px; border-color: rgba(255,255,255,0.2); }
+  .orb-ring-2 { width: 140px; height: 140px; border-color: rgba(124,58,237,0.3); }
+  .orb-ring-3 { width: 210px; height: 210px; border-style: dashed; border-color: rgba(34,211,238,0.2); }
+
+  .orb-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #7C3AED, #22D3EE);
+    box-shadow: 0 0 24px rgba(124,58,237,0.7);
+  }
+
+  .orb-dot {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1px solid var(--border-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    top: 50%;
+    left: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-brand span { color: var(--aurora); }
+  .footer-note { font-size: 12px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">Production Specification — Master Spec v1.0</div>
+    <h1>MouseOrb</h1>
+    <p class="subtitle">برنامج Windows أصلي خفيف يحول أي ماوس قياسي إلى أداة إنتاجية خارقة عبر قائمة دائرية (Radial Menu) مبنية بتصميم الزجاج السائل (Liquid Glass) واستجابة فورية بدون نقل اليد عن الماوس.</p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Platform</span>
+        <span class="meta-value">Windows 10 / 11 (64-bit)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Engine &amp; UI</span>
+        <span class="meta-value">C# .NET 8 / WPF DirectComposition</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Idle Footprint</span>
+        <span class="meta-value">&lt; 18MB RAM · 0% CPU</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Business Model</span>
+        <span class="meta-value">Freemium + Lifetime License</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 00 BRAND GUIDELINES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">00</span>
+      <h2>Brand Guidelines والهوية البصرية</h2>
+    </div>
+    <p>تعتمد الهوية البصرية لـ MouseOrb على التباين بين الدقة الهندسية الفائقة (Precision) والجمالية الزجاجية السائلة (Liquid Elegance) لتعكس سرعة الاستجابة والخفة المطلقة في نظام التشغيل.</p>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3>الشعار الرسمي (Logo)</h3>
+      <div style="display:flex; align-items:center; gap:32px; flex-wrap:wrap; margin-top:16px;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+          <div style="width:140px; height:140px; border-radius:14px; background:#FFFFFF; padding:12px; display:flex; align-items:center; justify-content:center; box-sizing:border-box;">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="42" stroke="#080D1A" stroke-width="6"/>
+              <path d="M50 8 A42 42 0 0 1 92 50" stroke="#7C3AED" stroke-width="8" stroke-linecap="round"/>
+              <path d="M50 92 A42 42 0 0 1 8 50" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="85" cy="25" r="5" fill="#22D3EE"/>
+              <path d="M42 32 L42 62 L49 55 L58 66 L63 62 L54 51 L64 51 Z" fill="#080D1A"/>
+            </svg>
+          </div>
+          <span style="font-size:11px; font-family:'Space Mono',monospace; color:var(--text-muted);">Primary — Light BG</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+          <div style="background:#080D1A; width:140px; height:140px; border-radius:14px; border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; box-sizing:border-box;">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="42" stroke="#FFFFFF" stroke-width="6"/>
+              <path d="M50 8 A42 42 0 0 1 92 50" stroke="#7C3AED" stroke-width="8" stroke-linecap="round"/>
+              <path d="M50 92 A42 42 0 0 1 8 50" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="85" cy="25" r="5" fill="#22D3EE"/>
+              <path d="M42 32 L42 62 L49 55 L58 66 L63 62 L54 51 L64 51 Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <span style="font-size:11px; font-family:'Space Mono',monospace; color:var(--aurora);">On Dark — UI Ready ✓</span>
+        </div>
+        <div style="flex:1; min-width:220px;">
+          <ul class="spec-list">
+            <li><strong>الحلقة الخارجية (Outer Ring):</strong> تمثل الـ Radial Menu المحيط بالمؤشر بدائرة كاملة.</li>
+            <li><strong>قوس النيبيولا (Nebula Arc - #7C3AED):</strong> يرمز لإجراءات النظام الأساسية السريعة.</li>
+            <li><strong>قوس الأورورا (Aurora Arc - #22D3EE):</strong> يرمز للمجلدات والتنقل المتفرع (Folders/Sub-rings).</li>
+            <li><strong>مؤشر الفأرة المركزي:</strong> يعبر عن فلسفة المنتج (الماوس هو المركز المحوري لكل العمليات).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3>نظام الألوان والشفافية (Color &amp; Glass System)</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:12px; margin-top:12px;">
+        <div style="border-radius:10px; overflow:hidden; border:1px solid var(--border);">
+          <div style="height:48px; background:#080D1A;"></div>
+          <div style="padding:10px 12px; background:var(--surface);">
+            <div style="font-size:13px; font-weight:600;">Void</div>
+            <div style="font-size:11px; font-family:'Space Mono',monospace; color:var(--text-muted);">#080D1A</div>
+            <div style="font-size:11px; color:var(--text-muted);">Base Background</div>
+          </div>
+        </div>
+        <div style="border-radius:10px; overflow:hidden; border:1px solid var(--border);">
+          <div style="height:48px; background:#7C3AED;"></div>
+          <div style="padding:10px 12px; background:var(--surface);">
+            <div style="font-size:13px; font-weight:600;">Nebula</div>
+            <div style="font-size:11px; font-family:'Space Mono',monospace; color:var(--text-muted);">#7C3AED</div>
+            <div style="font-size:11px; color:var(--text-muted);">Primary Actions</div>
+          </div>
+        </div>
+        <div style="border-radius:10px; overflow:hidden; border:1px solid var(--border);">
+          <div style="height:48px; background:#22D3EE;"></div>
+          <div style="padding:10px 12px; background:var(--surface);">
+            <div style="font-size:13px; font-weight:600;">Aurora</div>
+            <div style="font-size:11px; font-family:'Space Mono',monospace; color:var(--text-muted);">#22D3EE</div>
+            <div style="font-size:11px; color:var(--text-muted);">Folders &amp; Focus</div>
+          </div>
+        </div>
+        <div style="border-radius:10px; overflow:hidden; border:1px solid var(--border);">
+          <div style="height:48px; background:rgba(255,255,255,0.06); border-bottom:1px solid var(--border);"></div>
+          <div style="padding:10px 12px; background:var(--surface);">
+            <div style="font-size:13px; font-weight:600;">Liquid Glass</div>
+            <div style="font-size:11px; font-family:'Space Mono',monospace; color:var(--text-muted);">Blur 20px / 6% White</div>
+            <div style="font-size:11px; color:var(--text-muted);">Surfaces &amp; Segments</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 01 المشكلة والفرصة -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2>المشكلة وفرصة السوق (Problem &amp; Opportunity)</h2>
+    </div>
+    <p>أكثر من 80% من مستخدمي أجهزة الكمبيوتر يعتمدون على فأرة قياسية بدون أزرار ماكرو إضافية. يتطلب تنفيذ الاختصارات الشائعة نقل اليد باستمرار بين الفأرة ولوحة المفاتيح أو فتح قوائم تقليدية طويلة وبعيدة. يقدم MouseOrb حلاً جذرياً عبر استدعاء قائمة دائرية شعاعية فائقة السرعة تتمركز لحظياً عند موضع المؤشر.</p>
+    
+    <div class="card-grid">
+      <div class="card">
+        <h3>قانون فيتس (Fitts' Law) في صالحنا</h3>
+        <p>المسافة من المؤشر إلى أي زر في القائمة الدائرية متطابقة وثابتة (Zero Travel Distance)، مما يجعل سرعة اختيار الأوامر أعلى بنسبة <strong>15% إلى 30%</strong> مقارنة بالقوائم الخطية التقليدية.</p>
+      </div>
+      <div class="card">
+        <h3>فجوة السوق التنافسية</h3>
+        <p>الأدوات الحالية إما قديمة الشكل (مثل X-Mouse من حقبة XP)، أو مخصصة للوحة المفاتيح فقط ومعقدة الإعداد (مثل Kando)، أو حصرية لنظام ماك (مثل SteerMouse). لا يوجد تطبيق ويندوز حديث يجمع بين سهولة الماوس وجمال الـ UI.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 بنية وقواعد الـ RADIAL MENU -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2>هندسة الـ Radial Menu وتجربة الزجاج السائل</h2>
+    </div>
+
+    <div class="orb-diagram">
+      <div class="orb-visual">
+        <div class="orb-ring orb-ring-1"></div>
+        <div class="orb-ring orb-ring-2"></div>
+        <div class="orb-ring orb-ring-3"></div>
+        <div class="orb-center"></div>
+        <div class="orb-dot" style="transform: translate(calc(-50% + 0px), calc(-50% - 70px));">📋</div>
+        <div class="orb-dot" style="transform: translate(calc(-50% + 50px), calc(-50% - 50px));">⚡</div>
+        <div class="orb-dot" style="transform: translate(calc(-50% + 70px), calc(-50% + 0px));">📁</div>
+        <div class="orb-dot" style="transform: translate(calc(-50% + 50px), calc(-50% + 50px));">🔇</div>
+        <div class="orb-dot" style="transform: translate(calc(-50% + 0px), calc(-50% + 70px));">↩️</div>
+        <div class="orb-dot" style="transform: translate(calc(-50% - 50px), calc(-50% + 50px));">🖥️</div>
+        <div class="orb-dot" style="transform: translate(calc(-50% - 70px), calc(-50% + 0px));">⚙️</div>
+        <div class="orb-dot" style="transform: translate(calc(-50% - 50px), calc(-50% - 50px));">🔎</div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>هندسة الحلقات الدائرية (Concentric Rings)</h3>
+        <ul class="spec-list">
+          <li><strong>Ring 1 (الأساسي):</strong> نصف قطر 90px، يتسع لـ 4 إلى 8 عناصر أساسية.</li>
+          <li><strong>Ring 2 (المتفرع / Folders):</strong> نصف قطر 140px، يتسع لـ 8 إلى 12 عنصراً فرعياً.</li>
+          <li><strong>Deadzone المركزية:</strong> دائرة نصف قطرها 25px حول المؤشر لحماية المستخدم ومنع التفعيل الخاطئ الفوري.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>أنماط التفاعل (Interaction Modes)</h3>
+        <ul class="spec-list">
+          <li><strong>Click Mode (الافتراضي للجميع):</strong> تحريك المؤشر باتجاه القطاع والضغط بكليك شمال للتفعيل.</li>
+          <li><strong>Hover Mode (للـ Power Users):</strong> الوقوف فوق القطاع لمدة محددة (افتراضياً 450ms) مع ظهور Radial Progress Fill لتأكيد التنفيذ.</li>
+          <li><strong>منطقة الإلغاء (Abort Safety):</strong> إعادة المؤشر إلى المركز (Deadzone) تلغي أي Hover Timer جاري فوراً لمنع تفعيل الأوامر بالخطأ (*Midas Touch Prevention*).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 سلوك حواف الشاشة وتعدد الشاشات -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2>حواف الشاشة وتعدد الشاشات (Screen Bounds &amp; DPI)</h2>
+    </div>
+    <div class="card">
+      <h3>خوارزمية الإزاحة الذكية (Origin Clamping Algorithm)</h3>
+      <p>بدلاً من تفتيت القائمة وتشويه ترتيب الأزرار، يعتمد MouseOrb خوارزمية هندسية موحدة:</p>
+      <ul class="spec-list">
+        <li>عند استدعاء المنيو قرب حافة الشاشة، يتم حساب المسافة الفاصلة بين مركز المؤشر وحدود الشاشة المرئية.</li>
+        <li>إذا كانت المسافة أقل من نصف قطر القائمة الكلي (مثلاً &lt; 120px)، يتم عمل **Clamp لمركز النافذة** مع رسم خط شعاعي خفيف يربط رأس المؤشر الحقيقي بمركز الـ Orb.</li>
+        <li><strong>الحفاظ على الذاكرة العضلية:</strong> تظل زوايا العناصر (Angles) ثابتة بنسبة 100% بغض النظر عن موضع المؤشر، مما يضمن أقصى سرعة استجابة.</li>
+      </ul>
+    </div>
+    <div class="callout info">
+      <span class="callout-icon">🖥️</span>
+      <div class="callout-text"><strong>دعم شاشات Per-Monitor V2 DPI:</strong> يتم ضبط دقة النافذة والـ Glass Compositor تلقائياً عند سحب الماوس بين شاشات مختلفة الدقة (مثل شاشة لابتوب 4K بنسبة تكبير 150% وشاشة خارجية 1080p بنسبة 100%) لضمان عدم حدوث أي تشوه أو بطء إطارات.</div>
+    </div>
+  </div>
+
+  <!-- 04 محرك التفعيل واعتراض الماوس -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2>محرك التفعيل واعتراض الإشارات (Trigger Architecture)</h2>
+    </div>
+    <div class="card">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>طريقة التفعيل</th>
+            <th>السلوك والاستجابة</th>
+            <th>الاستخدام الموصى به</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Long Press Right Click</strong></td>
+            <td>الضغط المطول على الزر الأيمن لمدة 400ms (قابل للتعديل). الكليك السريع العادي يمر فوراً دون أي تأخير للنظام.</td>
+            <td>الوضع القياسي المريح للجميع.</td>
+          </tr>
+          <tr>
+            <td><strong>Right Click + Instant Drag</strong></td>
+            <td>بمجرد الضغط على الكليك اليمين وتحريك الماوس لمسافة 4 بكسل، ينبثق المنيو فوراً (0ms Latency) ويتفعل الأخير عند الإفلات (Flick Gesture).</td>
+            <td>المحترفون ومصممو الجرافيك.</td>
+          </tr>
+          <tr>
+            <td><strong>Mouse 4 / Mouse 5 / Middle Click</strong></td>
+            <td>استدعاء فوري بنقرة واحدة على الأزرار الإضافية للفأرة.</td>
+            <td>فأرات الألعاب والماوس المكتبي المتقدم.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warning">
+      <span class="callout-icon">🛡️</span>
+      <div class="callout-text"><strong>نظام القائمة السوداء (Process Blacklist &amp; Per-App Override):</strong> يتم تعطيل خطاف الماوس (Mouse Hook) تلقائياً عند تشغيل الألعاب الكاملة (Fullscreen Games) أو برامج التصميم الحساسة للزر الأيمن (مثل Photoshop/Blender)، مع إمكانية تخصيص بروفايل مخصص لكل تطبيق.</div>
+    </div>
+  </div>
+
+  <!-- 05 نظام الأيقونات والرموز -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2>نظام الأيقونات (Icon System)</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="tag tag-green" style="margin-bottom:8px;">خيار 1</span>
+        <h3>رموز Emoji المدمجة</h3>
+        <p>دعم كامل لمكتبة رموز ويندوز عبر (Win + .) مع معالجة المتجهات بدقة عالية دون استهلاك موارد.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-blue" style="margin-bottom:8px;">خيار 2</span>
+        <h3>حرفان اختصاريان (Two-Letter Monogram)</h3>
+        <p>كتابة اختصار من حرفين (مثل CP للنسخ، PS للفوتوشوب) بخط Space Mono أنيق داخل دائرة مركزية.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-purple" style="margin-bottom:8px;">خيار 3</span>
+        <h3>استيراد Vector SVG / PNG</h3>
+        <p>إمكانية رفع ملفات أيقونات مخصصة بدقة عالية مع تلوين تلقائي بلون السمة المختار في البروفايل.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 كتالوج الإجراءات المدعومة -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <h2>كتالوج الإجراءات والعمليات (Action Engine)</h2>
+    </div>
+    <div class="card">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>النوع</th>
+            <th>القدرات المدعومة</th>
+            <th>الإصدار</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>System Actions</strong></td>
+            <td>أكثر من 30 إجراء جاهز للنظام: إدارة النوافذ، التقاط الشاشة، الصوتيات، الطاقة، الحافظة (تفاصيل أدناه).</td>
+            <td><span class="tag tag-green">V1</span></td>
+          </tr>
+          <tr>
+            <td><strong>Keyboard Shortcuts</strong></td>
+            <td>محاكاة أي تركيبة مفاتيح (مثل Ctrl+Z, Win+Shift+S, Alt+Tab) عبر Windows <code>SendInput</code> API.</td>
+            <td><span class="tag tag-green">V1</span></td>
+          </tr>
+          <tr>
+            <td><strong>App / File Launcher</strong></td>
+            <td>فتح أي تطبيق أو مستند أو مسار مجلد فورياً عبر النظام المدمج.</td>
+            <td><span class="tag tag-green">V1</span></td>
+          </tr>
+          <tr>
+            <td><strong>Macro Sequences</strong></td>
+            <td>تشغيل سلسلة أوامر واختصارات متتابعة بفاصل زمني محدد (Chained Macros).</td>
+            <td><span class="tag tag-green">V1 (بسيط) / V2 (متقدم)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Script Execution</strong></td>
+            <td>تشغيل سكربتات خارجية (PowerShell, Python, AutoHotkey) في الخلفية بنقرة واحدة.</td>
+            <td><span class="tag tag-blue">V2 Pro</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>الإجراءات الجاهزة المدمجة (V1 Built-in Catalog)</h3>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>المجموعة</th>
+            <th>العمليات المدعومة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>📸 الشاشة والوسائط</td>
+            <td>Screenshot لمنطقة محددة (Snipping Tool)، تصوير كامل الشاشة، كتم/تشغيل الصوت، رفع/خفض الصوت، تشغيل/إيقاف الوسائط، المسار التالي/السابق.</td>
+          </tr>
+          <tr>
+            <td>🪟 إدارة النوافذ</td>
+            <td>إظهار سطح المكتب (Show Desktop)، تصغير الكل، تقسيم النافذة يمين/يسار، تكبير، عرض المهام (Task View)، التبديل لسطح المكتب الافتراضي التالي/السابق.</td>
+          </tr>
+          <tr>
+            <td>⚡ التشغيل السريع</td>
+            <td>مدير المهام (Task Manager)، متصفح الملفات، الآلة الحاسبة، إعدادات ويندوز، تاريخ الحافظة (Win+V).</td>
+          </tr>
+          <tr>
+            <td>🔒 النظام والأمان</td>
+            <td>قفل الشاشة (Lock PC)، وضع السكون (Sleep)، إفراغ سلة المحذوفات.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 07 القوائم المتفرعة -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">07</span>
+      <h2>القوائم المتفرعة والمجلدات (Nested Radial Folders)</h2>
+    </div>
+    <p>يمكن تحويل أي زر في الحلقة الرئيسية إلى مجلد فرعي (Folder). عند اختياره، تنبثق حلقة فرعية (Sub-ring) متمركزة بسلاسة، مما يتيح مئات الاختصارات المنظمة دون ازدحام.</p>
+    <div class="card">
+      <ul class="spec-list">
+        <li><strong>مؤشر بصري واضح:</strong> تتميز عناصر المجلدات بحلقة داخلية ملونة بلون الأورورا (#22D3EE) وسهم صغير في الزاوية.</li>
+        <li><strong>عمق تفرع آمن (1-Level Nesting):</strong> يقتصر التفرع على مستوى واحد (حلقة أساسية + حلقة فرعية) لمنع تشويش المستخدم وفقدان السرعة.</li>
+        <li><strong>الرجوع السريع:</strong> الرجوع للحلقة الرئيسية يتم فوراً بالضغط على مفتاح Esc أو النقر في المركز (Deadzone).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 08 نظام البروفايلات -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">08</span>
+      <h2>نظام البروفايلات وتبديل السياق (Profiles System)</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>محتويات كل بروفايل</h3>
+        <ul class="spec-list">
+          <li>اسم البروفايل، الأيقونة، ولون السمة المخصص.</li>
+          <li>توزيع الأزرار وقائمة الأكشنز والمجلدات الفرعية.</li>
+          <li>نمط التفاعل (Click vs. Hover) مع مدة الـ Timer الخاصة به.</li>
+          <li>حجم القائمة المخصص ودرجة شفافية الزجاج.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>طرق التبديل بين البروفايلات</h3>
+        <ul class="spec-list">
+          <li><strong>عجلة الفأرة (Scroll Wheel):</strong> تدوير عجلة الماوس للأعلى/الأسفل أثناء فتح القائمة يغير البروفايل لحظياً مع ظهور HUD Toast باسم البروفايل الجديد.</li>
+          <li><strong>أيقونة شريط المهام (System Tray):</strong> قائمة سريعة لاختيار البروفايل النشط.</li>
+          <li><strong>Auto-Profile (V2 Pro):</strong> استشعار النافذة النشطة في المقدمة والتبديل تلقائياً (مثلاً تفعيل بروفايل Figma فور الدخول للبرنامج).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout info">
+      <span class="callout-icon">💾</span>
+      <div class="callout-text"><strong>استيراد وتصدير JSON:</strong> جميع البروفايلات تُحفظ كملفات JSON معيارية في <code>%AppData%\MouseOrb\settings.json</code>، وتدعم التصدير والاستيراد لسهولة مشاركتها بين الأجهزة.</div>
+    </div>
+  </div>
+
+  <!-- 09 الأنيميشن وتجربة الزجاج السائل -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">09</span>
+      <h2>الأنيميشن وتجربة الزجاج السائل (Liquid Glass &amp; Bloom)</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Bloom Entrance (الظهور الانبثاقي)</h3>
+        <p>تنبثق القطاعات من مركز المؤشر للخارج بحركة زنبركية فيزيائية مرنة (Spring Animation) خلال 140ms، مع تسارع إطارات ثابت (60/120 FPS) بدون أي تقطيع.</p>
+      </div>
+      <div class="card">
+        <h3>Hover State &amp; Focus</h3>
+        <p>تكبير طفيف للعنصر المستهدف (Scale 1.06) مع توهج ناعم بلون السمة، وملء تدريجي دائري من المركز للخارج في نمط الـ Hover Timer.</p>
+      </div>
+      <div class="card">
+        <h3>Activation &amp; Collapse</h3>
+        <p>موجة تموجية خفيفة (Subtle Ripple) عند التنفيذ، تليها حركة انكماش سريعة (Collapse) للإغلاق الفوري خلال 90ms.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 نافذة الإعدادات والمحرر التفاعلي -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">10</span>
+      <h2>مركز التحكم واستوديو الإعدادات (Settings Studio)</h2>
+    </div>
+    <p>نافذة مستقلة مبنية بالكامل بتصميم الزجاج الحديث لضبط كافة تفاصيل وتوزيعات الأوامر بسهولة تامة.</p>
+    <div class="card">
+      <h3>تخطيط الاستوديو ثلاثي الأعمدة (3-Column Layout)</h3>
+      <ul class="spec-list">
+        <li><strong>العمود الأيمن (Sidebar):</strong> قائمة البروفايلات، إدارة التبديل، أزرار الاستيراد/التصدير، وضبط إعدادات التشغيل مع بدء تشغيل ويندوز.</li>
+        <li><strong>العمود الأوسط (Interactive Canvas):</strong> معاينة تفاعلية حية لقائمة الـ Orb — تتيح سحب وإفلات الأزرار والنقر على أي قطاع لتعديله في الوقت الفعلي.</li>
+        <li><strong>العمود الأيسر (Inspector Panel):</strong> محرر تفاصيل العنصر المختار — تحديد نوع الأكشن، الأيقونة، مسارات البرامج، وتخصيص الألوان.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11 الإتاحة والتشغيل الأولي -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">11</span>
+      <h2>الإتاحة والتشغيل لأول مرة (Accessibility &amp; Onboarding)</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>التنقل عبر لوحة المفاتيح (Keyboard Navigation)</h3>
+        <p>عند فتح القائمة، يمكن استخدام الأسهم الدائرية (Arrow Keys) للتنقل بين الأزرار ومفتاح Enter للتفعيل المباشر ومفتاح Esc للإلغاء.</p>
+      </div>
+      <div class="card">
+        <h3>جولة البداية السريعة (Interactive 60s Onboarding)</h3>
+        <p>عند تثبيت البرنامج لأول مرة، تظهر نافذة إرشادية تفاعلية مدتها دقيقة واحدة تشرح للمستخدم كيفية إجراء الضغطة المطولة وتجربة الأوامر الجاهزة بنجاح.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 المعمارية التقنية وأداء النظام -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">12</span>
+      <h2>المعمارية التقنية ومواصفات الأداء (Technical Architecture)</h2>
+    </div>
+    <p>البرنامج مصمم للعمل في الخلفية على مدار الساعة، لذلك فإن الخفة الفائقة واستهلاك الصفر من طاقة المعالج أثناء الخمول شرط هندسي صارم.</p>
+
+    <div class="card">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>الطبقة المعمارية</th>
+            <th>التقنية المستخدمة</th>
+            <th>المسؤولية البرمجية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Global Mouse Hook</strong></td>
+            <td>Win32 P/Invoke <code>SetWindowsHookEx (WH_MOUSE_LL)</code></td>
+            <td>اعتراض حركة ونقرات الفأرة في النواة المنخفضة مع تمرير فوري بدون أي تأخير للأوامر العادية.</td>
+          </tr>
+          <tr>
+            <td><strong>UI Overlay Compositor</strong></td>
+            <td>C# .NET 8 / WPF + DWM Backdrop (Acrylic/Mica)</td>
+            <td>رسم طبقة الزجاج السائل والأنيميشن عبر تسريع البطاقة الرسومية (GPU-accelerated DirectComposition).</td>
+          </tr>
+          <tr>
+            <td><strong>Action Dispatcher</strong></td>
+            <td>Win32 <code>SendInput</code> &amp; <code>ShellExecuteEx</code></td>
+            <td>تنفيذ الاختصارات والماكرو وفتح البرامج مع تجاوز قيود النوافذ المرتفعة (UIPI Guard).</td>
+          </tr>
+          <tr>
+            <td><strong>State &amp; Persistence</strong></td>
+            <td><code>System.Text.Json</code> + Memory Cache</td>
+            <td>تحميل وحفظ الإعدادات من القرص بأسلوب غير متزامن ومقاوم لتلف البيانات.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>حدود استهلاك الموارد المعتمدة (Hard Limits)</h3>
+        <ul class="spec-list">
+          <li><strong>الذاكرة العشوائية (RAM):</strong> أقل من 18MB في وضع الخمول، ولا تتجاوز 35MB أثناء فتح المحرر.</li>
+          <li><strong>استهلاك المعالج (CPU):</strong> 0.0% في وضع الخمول، أقل من 1.5% أثناء الأنيميشن السريع.</li>
+          <li><strong>زمن الاستجابة (Latency):</strong> فتح القائمة في أقل من 12ms من استيفاء شرط التفعيل.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>تجاوز قيود النوافذ الإدارية (UIPI / UAC Guard)</h3>
+        <ul class="spec-list">
+          <li>توفير خيار تشغيل الخدمة بصلاحيات موسعة تلقائياً لضمان استمرار عمل الاختصارات داخل Task Manager وCMD.</li>
+          <li>عزل تام لحفظ الإعدادات في نطاق المستخدم المحلي بدون الحاجة لصلاحيات Root.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13 الأمان والشهادات الرقمية -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">13</span>
+      <h2>الأمان وحماية السمعة (Security &amp; Code Signing)</h2>
+    </div>
+    <div class="callout warning">
+      <span class="callout-icon">🛡️</span>
+      <div class="callout-text"><strong>معالجة مشكلة الـ Antivirus False Positives:</strong> اعتراض الماوس العام قد يُشتبه به من برامج مكافحة الفيروسات. يعتمد MouseOrb خطة أمان استباقية لضمان ثقة النظام الفورية:</div>
+    </div>
+    <div class="card">
+      <ul class="spec-list">
+        <li><strong>التوقيع الرقمي الموثق (EV Code Signing Certificate):</strong> توقيع كافة ملفات الـ .exe و .dll لبناء ثقة فورية مع Windows SmartScreen وتجنب رسائل التحذير الزرقاء.</li>
+        <li><strong>الشفافية والكود المفتوح (Open Source Trust):</strong> إتاحة الكود المصدري كاملاً للنسخة الأساسية على GitHub لدحض أي شبهات تجسس.</li>
+        <li><strong>قوائم الفحص المسبق (AV Pre-submission):</strong> رفع الإصدارات لقواعد بيانات VirusTotal وMicrosoft Defender قبل إطلاق التحديثات رسمياً.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 14 أبحاث السوق والتحليل التنافسي -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">14</span>
+      <h2>أبحاث السوق والتحليل التنافسي (Market Context &amp; Moat)</h2>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>التطبيق</th>
+            <th>المنصة</th>
+            <th>السعر</th>
+            <th>Radial UI</th>
+            <th>دعم تفعيل الماوس</th>
+            <th>جودة التصميم والواجهة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>X-Mouse Button Control</strong></td>
+            <td>Windows</td>
+            <td>مجاني</td>
+            <td>❌ لا يدعم</td>
+            <td>✅ كليك فقط</td>
+            <td>قديم للغاية (تصميم Windows XP)</td>
+          </tr>
+          <tr>
+            <td><strong>Kando</strong></td>
+            <td>Cross-Platform</td>
+            <td>مجاني</td>
+            <td>✅ نعم</td>
+            <td>❌ كيبورد فقط</td>
+            <td>جيد ولكن معقد في التثبيت والإعداد</td>
+          </tr>
+          <tr>
+            <td><strong>SteerMouse</strong></td>
+            <td>macOS فقط</td>
+            <td>$19.99</td>
+            <td>❌ لا يدعم</td>
+            <td>✅ نعم</td>
+            <td>كلاسيكي بدون قائمة شعاعية</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--aurora);">MouseOrb ✦</strong></td>
+            <td>Windows 10/11</td>
+            <td>Freemium / $29.99 Lifetime</td>
+            <td>✅ نعم (Liquid Glass)</td>
+            <td>✅ Long Press + Drag + Buttons</td>
+            <td><strong>تصميم سائل فائق الجودة (Premium Native)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 15 شخصيات المستخدمين المستهدفين -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">15</span>
+      <h2>شخصيات المستخدمين (User Personas)</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+          <div style="font-size:24px;">🎨</div>
+          <div>
+            <h3 style="margin:0;">أحمد — مصمم UI/UX</h3>
+            <span style="font-size:12px; color:var(--text-muted);">Creative Professional</span>
+          </div>
+        </div>
+        <p style="font-size:13px;">يقضي 8 ساعات يومياً على Figma وPhotoshop. يحتاج لاختصارات محاذاة وتصدير سريعة دون رفع يده عن الماوس. البروفايلات الجاهزة والـ Drag Gesture ترفع إنتاجيته فوراً.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+          <div style="font-size:24px;">💻</div>
+          <div>
+            <h3 style="margin:0;">كريم — مهندس برمجيات</h3>
+            <span style="font-size:12px; color:var(--text-muted);">Power User &amp; Developer</span>
+          </div>
+        </div>
+        <p style="font-size:13px;">يعمل على VS Code وموجه الأوامر. يبحث عن تشغيل سكربتات الماكرو وتنظيم النوافذ الشامل. يفضل ترقية Pro للاستفادة من Auto-Profile والـ Script Launcher.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+          <div style="font-size:24px;">📋</div>
+          <div>
+            <h3 style="margin:0;">سارة — مديرة تسويق</h3>
+            <span style="font-size:12px; color:var(--text-muted);">Casual Productivity User</span>
+          </div>
+        </div>
+        <p style="font-size:13px;">تعتمد على المتصفح وتطبيقات Office. لا تحفظ الاختصارات المعقدة. تجد في الأزرار الجاهزة للقطات الشاشة والآلة الحاسبة والتحكم بالصوت حلاً سحرياً يبسط مهامها اليومية.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16 خارطة الطريق ومراحل التطوير -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">16</span>
+      <h2>خارطة طريق المنتج (Product Roadmap)</h2>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item v1">
+        <div class="roadmap-version">V1 — Core Excellence (الإطلاق الأولي)</div>
+        <div class="roadmap-title">محرك التشغيل والقائمة الزجاجية الأساسية</div>
+        <ul class="spec-list">
+          <li>الـ Radial Menu بالزجاج السائل وأنيميشن الـ Bloom.</li>
+          <li>تفعيل عبر Long Press Right Click و Instant Drag و Mouse 4/5.</li>
+          <li>نظام القوائم المتفرعة (Sub-rings) والـ Deadzone الآمنة.</li>
+          <li>كتالوج الإجراءات الجاهزة (30+ System Action).</li>
+          <li>استوديو الإعدادات التفاعلي مع استيراد وتصدير JSON.</li>
+          <li>القائمة السوداء للبرامج والألعاب ومثبت تثبيت ذاتي موقع رقمياً.</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-item v2">
+        <div class="roadmap-version">V2 — Power &amp; Automation (الترقية الاحترافية)</div>
+        <div class="roadmap-title">الأتمتة المتقدمة والتبديل التلقائي</div>
+        <ul class="spec-list">
+          <li>التبديل التلقائي للبروفايلات حسب البرنامج المفتوح (Auto-Profile Switching).</li>
+          <li>محرر الماكرو المتقدم مع الفواصل الزمنية (Advanced Macro Builder).</li>
+          <li>مشغل السكربتات المباشر (Python / PowerShell / AutoHotkey Runner).</li>
+          <li>حزم بروفايلات رسمية جاهزة لبرامج Figma, Premiere, VS Code, Blender.</li>
+          <li>الإدراج في متجر مايكروسوفت (Microsoft Store) ودعم Winget.</li>
+        </ul>
+      </div>
+
+      <div class="roadmap-item v3">
+        <div class="roadmap-version">V3 — Community Hub &amp; Enterprise</div>
+        <div class="roadmap-title">المنصة السحابية وحزم الشركات</div>
+        <ul class="spec-list">
+          <li>منصة مشاركة البروفايلات السحابية (Community Hub &amp; Rating).</li>
+          <li>المزامنة السحابية للبروفايلات عبر الحساب الشخصي.</li>
+          <li>حزم النشر المؤسسي (MSI Enterprise Deployment &amp; Centralized IT Policies).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 17 نموذج العمل والتسعير واستراتيجية الإطلاق -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">17</span>
+      <h2>نموذج العمل والتسعير (Business Model &amp; GTM)</h2>
+    </div>
+    <div class="card-grid" style="margin-bottom:16px;">
+      <div class="card" style="border-color:rgba(52,211,153,0.3);">
+        <span class="tag tag-green" style="margin-bottom:12px;">Free — مجاني للأبد</span>
+        <h3 style="font-size:26px; margin-bottom:4px;">$0</h3>
+        <p style="font-size:13px; margin-bottom:14px;">للاستخدام الشخصي اليومي</p>
+        <ul class="spec-list">
+          <li>بروفايل مخصص كامل النشاط.</li>
+          <li>حتى 8 عناصر أساسية في القائمة.</li>
+          <li>كافة الـ System Actions الـ 30 المدمجة.</li>
+          <li>استيراد وتصدير البروفايلات محلياً.</li>
+          <li>كود مفتوح بالكامل وشفاف.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color:rgba(251,191,36,0.3); background:rgba(251,191,36,0.03);">
+        <span class="tag tag-amber" style="margin-bottom:12px;">Pro — للمحترفين</span>
+        <h3 style="font-size:26px; margin-bottom:4px;">$29.99 <span style="font-size:13px; color:var(--text-muted);">/ ترخيص مدى الحياة (Lifetime)</span></h3>
+        <p style="font-size:12px; color:var(--aurora); margin-bottom:14px;">أو اشتراك $4.99/شهر مع تجربة 14 يوماً</p>
+        <ul class="spec-list">
+          <li>بروفايلات غير محدودة مع تبديل Auto-Profile.</li>
+          <li>حلقات فرعية متعددة بدون قيود على عدد العناصر.</li>
+          <li>محرر الماكرو المتقدم ومشغل السكربتات.</li>
+          <li>حزم البروفايلات الاحترافية الجاهزة للتصميم والبرمجة.</li>
+          <li>دعم فني متميز وتحديثات مستقبلية مجانية.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color:rgba(79,156,249,0.3);">
+        <span class="tag tag-blue" style="margin-bottom:12px;">Team — للشركات (V3)</span>
+        <h3 style="font-size:26px; margin-bottom:4px;">$8.99 <span style="font-size:13px; color:var(--text-muted);">/ مقعد شهرياً</span></h3>
+        <p style="font-size:13px; margin-bottom:14px;">لفرق التصميم والاستوديوهات</p>
+        <ul class="spec-list">
+          <li>كافة مزايا ترخيص Pro لكافة أفراد الفريق.</li>
+          <li>مشاركة وإدارة بروفايلات موحدة مركزياً.</li>
+          <li>حزم MSI المخصصة لمدراء تقنية المعلومات.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 18 مقاييس النجاح وتحليل المخاطر -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">18</span>
+      <h2>مقاييس النجاح وإدارة المخاطر (KPIs &amp; Risk Mitigation)</h2>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <h3>المؤشرات القياسية لصحة الأداء (Product Health KPIs)</h3>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>المقياس (Metric)</th>
+            <th>المستهدف</th>
+            <th>الأهمية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>D1 Retention</strong></td>
+            <td>&gt; 55%</td>
+            <td>مقياس نجاح الإعداد الأولي وسهولة تفعيل المنيو في اليوم الأول.</td>
+          </tr>
+          <tr>
+            <td><strong>D30 Retention</strong></td>
+            <td>&gt; 35%</td>
+            <td>مقياس تحول البرنامج لعادة عضلية دائمة لدى المستخدم.</td>
+          </tr>
+          <tr>
+            <td><strong>Crash Free Sessions</strong></td>
+            <td>&gt; 99.7%</td>
+            <td>ضمان الاستقرار التام للخدمة الخلفية طوال فترة تشغيل الجهاز.</td>
+          </tr>
+          <tr>
+            <td><strong>Free to Pro Conversion</strong></td>
+            <td>1.5% - 2.5%</td>
+            <td>كفاءة القيمة المقدمة في ميزات الـ Auto-Profile والماكرو للمحترفين.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>مصفوفة معالجة المخاطر التقنية والسوقية</h3>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>الخطر المحتمل</th>
+            <th>المستوى</th>
+            <th>خطة المعالجة والاستجابة (Mitigation Strategy)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>حظر الفيروسات (False Positives)</td>
+            <td><span class="tag tag-amber">متوسط</span></td>
+            <td>شهادة EV Code Signing موثقة مسبقاً + تسجيل الكود لدى Microsoft Security Intelligence.</td>
+          </tr>
+          <tr>
+            <td>تعارض الخطاف مع برامج الماوس الأخرى (G-Hub, Synapse)</td>
+            <td><span class="tag tag-amber">متوسط</span></td>
+            <td>اعتماد Low-level Hook نقي مع مهلة معالجة ميكرو-ثانية دون حجب الرسائل الأصلية للنظام.</td>
+          </tr>
+          <tr>
+            <td>تحديثات واجهات ويندوز (Windows API Deprecations)</td>
+            <td><span class="tag tag-green">منخفض</span></td>
+            <td>الاعتماد على Win32 Core APIs المستقرة منذ عقود مع عزل طبقة الرسم والتأثيرات.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="footer-brand">Mouse<span>Orb</span> — Master Product Spec v1.0</span>
+    <span class="footer-note">وثيقة معتمدة ومطابقة للمواصفات المعمارية والبرمجية ✦</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<Window x:Class="MouseOrb.Settings.Dialogs.MacroStudioModal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MouseOrb — Custom Macros Studio"
+        Width="750" Height="530"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        FontFamily="{StaticResource VisionFontFamily}">
+
+    <Border Background="#F2070A14"
+            BorderBrush="{StaticResource GlassBorder}"
+            BorderThickness="1"
+            CornerRadius="24"
+            Padding="22"
+            SnapsToDevicePixels="True"
+            UseLayoutRounding="True">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="40" ShadowDepth="8" Color="#000000" Opacity="0.85"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 1. Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Data="M13 2L3 14h9l-1 8 10-12h-9l1-8z" Fill="#F59E0B" Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="MacroStudioHeaderTitle" Text="CUSTOM MACROS STUDIO" FontSize="11" FontWeight="Bold" Foreground="#F59E0B" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock x:Name="MacroStudioHeaderDesc" Text="Build reusable keystroke macros with live key capture &amp; assign them across workspaces" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="CloseModalBtn" Style="{StaticResource VisionWinBtn}" Width="28" Height="28" Click="CloseModalBtn_Click">
+                    <Path Data="M18 6L6 18M6 6l12 12" Stroke="#CCFFFFFF" StrokeThickness="1.6" Width="10" Height="10" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+            </Grid>
+
+            <!-- 2. Dual Column Stage -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Column: Library List -->
+                <Border Grid.Column="0" Background="#10FFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" CornerRadius="14" Padding="10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,8">
+                            <TextBlock x:Name="SavedMacrosTitle" Text="SAVED MACROS" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" VerticalAlignment="Center"/>
+                            <Button x:Name="NewMacroBtn" Style="{StaticResource VisionPillBtn}" Padding="8,3" HorizontalAlignment="Right" Click="NewMacroBtn_Click">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="M12 5v14M5 12h14" Stroke="{StaticResource CyanAccent}" StrokeThickness="1.5" Width="8.5" Height="8.5" Stretch="Uniform" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="NewMacroBtnText" Text="New Macro" FontSize="9.5" Foreground="{StaticResource CyanAccent}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+                            <StackPanel x:Name="MacroListHost"/>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- Right Column: Active Macro Editor -->
+                <Border Grid.Column="2" Background="#10FFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" CornerRadius="14" Padding="14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Macro Identity & Record Key Action -->
+                        <Grid Grid.Row="0" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock x:Name="MacroNameLabel" Text="MACRO NAME" FontSize="9" FontWeight="Bold" Foreground="{StaticResource TextMuted}"/>
+                                <Border CornerRadius="8" Background="#200F172A" BorderBrush="#35FFFFFF" BorderThickness="1" Height="32" Padding="10,0" Margin="0,3,0,0">
+                                    <TextBox x:Name="MacroNameTb" Background="Transparent" Foreground="{StaticResource TextWhite}" BorderThickness="0" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" TextChanged="MacroNameTb_TextChanged"/>
+                                </Border>
+                            </StackPanel>
+                            <Button Grid.Column="1" x:Name="RecordBtn" Style="{StaticResource VisionPillBtn}" Background="#30F59E0B" BorderBrush="#F59E0B" Foreground="#F59E0B" Height="32" Padding="12,0" FontSize="10" VerticalAlignment="Bottom" Margin="8,0,0,0" Click="RecordBtn_Click">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ContentControl x:Name="RecordIconHost" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock x:Name="RecordBtnText" Text="Record Keys" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <!-- Add Manual Steps Toolbar -->
+                        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                            <TextBlock x:Name="AddManualStepsLabel" Text="ADD MANUAL STEPS" FontSize="9" FontWeight="Bold" Foreground="{StaticResource TextMuted}" Margin="0,0,0,4"/>
+                            <WrapPanel>
+                                <Button Style="{StaticResource VisionPillBtn}" Padding="9,5" Margin="0,0,6,4" Click="AddKey_Click">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z M6 8h.01 M10 8h.01 M14 8h.01 M18 8h.01 M6 12h.01 M10 12h.01 M14 12h.01 M18 12h.01 M8 16h8" Stroke="#22D3EE" StrokeThickness="1.4" Width="10" Height="10" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="StepKeyBtnText" Text="Key" FontSize="10" FontWeight="SemiBold" Foreground="#22D3EE" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource VisionPillBtn}" Padding="9,5" Margin="0,0,6,4" Click="AddDelay_Click">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 4v6l4 2" Stroke="#F59E0B" StrokeThickness="1.4" Width="10" Height="10" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="StepDelayBtnText" Text="Delay (150ms)" FontSize="10" FontWeight="SemiBold" Foreground="#F59E0B" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource VisionPillBtn}" Padding="9,5" Margin="0,0,6,4" Click="AddText_Click">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="M4 7V4h16v3 M9 20h6 M12 4v16" Stroke="#10B981" StrokeThickness="1.4" Width="10" Height="10" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="StepTextBtnText" Text="Type Text" FontSize="10" FontWeight="SemiBold" Foreground="#10B981" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <!-- Sequence List -->
+                        <Grid Grid.Row="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="TimelineSequenceLabel" Grid.Row="0" Text="TIMELINE SEQUENCE" FontSize="9" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" Margin="0,0,0,4"/>
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+                                <StackPanel x:Name="StepListHost"/>
+                            </ScrollViewer>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- 3. Footer -->
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" x:Name="AssignToWorkspaceBtn" Style="{StaticResource VisionPillBtn}" Background="#2022D3EE" BorderBrush="{StaticResource CyanAccent}" Foreground="{StaticResource CyanAccent}" Click="AssignToWorkspaceBtn_Click">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Data="M12 5v14M5 12h14" Stroke="{StaticResource CyanAccent}" StrokeThickness="1.5" Width="10" Height="10" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="AssignToWorkspaceBtnText" Text="Add to Active Workspace" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="2" x:Name="DoneCloseBtn" Content="Done &amp; Close" Style="{StaticResource VisionPillBtn}" Background="#30FFFFFF" BorderBrush="{StaticResource GlassBorder}" Foreground="{StaticResource TextWhite}" Click="CloseModalBtn_Click"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

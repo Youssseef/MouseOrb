@@ -1,0 +1,230 @@
+<Window x:Class="MouseOrb.Settings.Dialogs.GeneralSettingsModal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:MouseOrb.Settings.Controls"
+        Title="MouseOrb — General Preferences"
+        Width="580" Height="620"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        FontFamily="{StaticResource VisionFontFamily}">
+
+    <Border Background="#F0070B14"
+            BorderBrush="{StaticResource GlassBorder}"
+            BorderThickness="1"
+            CornerRadius="24"
+            Padding="24"
+            SnapsToDevicePixels="True"
+            UseLayoutRounding="True">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="40" ShadowDepth="10" Color="#000000" Opacity="0.85"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 1. Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="ModalHeaderTitle" Text="GENERAL PREFERENCES" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccent}"/>
+                    <TextBlock x:Name="ModalHeaderDesc" Text="Customize global gesture triggers, dwell timers, and app exclusions" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="CloseModalBtn" Style="{StaticResource VisionWinBtn}" Width="28" Height="28" Click="CloseModalBtn_Click"/>
+            </Grid>
+
+            <!-- 2. Content ScrollViewer -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+                <StackPanel>
+                    <!-- SECTION 0: Language & Localization -->
+                    <Border Background="#12FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="14" Padding="16" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock x:Name="LanguageSecTitle" Text="LANGUAGE &amp; INTERFACE" FontSize="10" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" Margin="0,0,0,10"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="LanguageLabelTxt" Text="Display Language" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextWhite}"/>
+                                    <TextBlock x:Name="LanguageDescTxt" Text="Switch interface between English and Arabic" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" x:Name="LanguageCombo" Style="{StaticResource VisionComboBox}" Height="32" SelectionChanged="LanguageCombo_SelectionChanged">
+                                    <ComboBoxItem Content="English" Tag="en"/>
+                                    <ComboBoxItem Content="العربية" Tag="ar"/>
+                                </ComboBox>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- SECTION A: Trigger & Gesture -->
+                    <Border Background="#12FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="14" Padding="16" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock x:Name="TriggerSecTitle" Text="TRIGGER BEHAVIOR" FontSize="10" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" Margin="0,0,0,10"/>
+                            
+                            <!-- Trigger Button -->
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="TriggerButtonLabelTxt" Text="Primary Trigger Button" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextWhite}"/>
+                                    <TextBlock x:Name="TriggerButtonDescTxt" Text="Physical mouse button to summon the radial menu" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" x:Name="TriggerCombo" Style="{StaticResource VisionComboBox}" Height="32" SelectionChanged="TriggerCombo_SelectionChanged">
+                                    <ComboBoxItem x:Name="TriggerItemRight" Content="Right Click" Tag="Right"/>
+                                    <ComboBoxItem x:Name="TriggerItemMiddle" Content="Middle Click" Tag="Middle"/>
+                                    <ComboBoxItem x:Name="TriggerItemLeft" Content="Left Click" Tag="Left"/>
+                                </ComboBox>
+                            </Grid>
+
+                            <!-- Long Press Threshold -->
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="HoldSensitivityLabelTxt" Text="Hold Sensitivity" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextWhite}"/>
+                                    <TextBlock x:Name="HoldSensitivityDescTxt" Text="Duration before radial menu activates" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="SensitivityLabel" Text="400 ms" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" HorizontalAlignment="Right" Margin="0,0,0,2"/>
+                                    <Slider x:Name="SensitivitySlider" Minimum="200" Maximum="800" SmallChange="20" LargeChange="50" ValueChanged="SensitivitySlider_ValueChanged"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Interaction Mode -->
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="InteractionModeLabelTxt" Text="Interaction Mode" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextWhite}"/>
+                                    <TextBlock x:Name="InteractionModeDescTxt" Text="Click to execute vs. hover dwell timer" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" x:Name="InteractionModeCombo" Style="{StaticResource VisionComboBox}" Height="32" SelectionChanged="InteractionModeCombo_SelectionChanged">
+                                    <ComboBoxItem x:Name="ModeItemDirect" Content="Direct Click" Tag="Click"/>
+                                    <ComboBoxItem x:Name="ModeItemHover" Content="Auto Hover" Tag="Hover"/>
+                                </ComboBox>
+                            </Grid>
+
+                            <!-- Hover Dwell Timer -->
+                            <Grid x:Name="HoverTimerRow" Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="HoverDwellLabelTxt" Text="Hover Dwell Duration" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextWhite}"/>
+                                    <TextBlock x:Name="HoverDwellDescTxt" Text="Time hovering before auto-firing" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="HoverDwellLabel" Text="600 ms" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" HorizontalAlignment="Right" Margin="0,0,0,2"/>
+                                    <Slider x:Name="HoverDwellSlider" Minimum="200" Maximum="1000" SmallChange="25" ValueChanged="HoverDwellSlider_ValueChanged"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Global Keyboard Hotkey Fallback -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="GlobalHotkeyLabelTxt" Text="Keyboard Summon Hotkey" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextWhite}"/>
+                                    <TextBlock x:Name="GlobalHotkeyDescTxt" Text="Global key combo to summon Orb at cursor" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" x:Name="HotkeyCombo" Style="{StaticResource VisionComboBox}" Height="32" SelectionChanged="HotkeyCombo_SelectionChanged">
+                                    <ComboBoxItem Content="Alt + Q" Tag="Alt+Q"/>
+                                    <ComboBoxItem Content="Ctrl + Space" Tag="Ctrl+Space"/>
+                                    <ComboBoxItem Content="Alt + Space" Tag="Alt+Space"/>
+                                    <ComboBoxItem Content="Win + Q" Tag="Win+Q"/>
+                                </ComboBox>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- SECTION B: Process Blacklist -->
+                    <Border Background="#12FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="14" Padding="16" Margin="0,0,0,14">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock x:Name="BlacklistSecTitle" Text="APPLICATION BLACKLIST" FontSize="10" FontWeight="Bold" Foreground="{StaticResource CyanAccent}"/>
+                                    <TextBlock x:Name="BlacklistSecDesc" Text="Disable MouseOrb in games or creative software" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" x:Name="AddBlacklistBtn" Style="{StaticResource VisionPillBtn}" Padding="12,0" Height="30" VerticalAlignment="Center" FontSize="10" Click="AddBlacklistBtn_Click">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <ContentControl x:Name="AddBlacklistIconHost" Width="11" Height="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <TextBlock x:Name="AddBlacklistBtnText" Text="Add Excluded App" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                            
+                            <StackPanel x:Name="BlacklistHost" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- SECTION C: Sound & System Startup -->
+                    <Border Background="#12FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="14" Padding="16" Margin="0,0,0,14">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="SoundLabelTxt" Text="Sound Effects &amp; Audio Feedback" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextWhite}"/>
+                                    <TextBlock x:Name="SoundDescTxt" Text="Tactile micro-ticks and chimes on hover, click, and activation" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" x:Name="SoundCheck" Style="{StaticResource VisionToggleSwitch}" VerticalAlignment="Center" Checked="SoundCheck_Changed" Unchecked="SoundCheck_Changed"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="AutostartLabelTxt" Text="Start with Windows" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextWhite}"/>
+                                    <TextBlock x:Name="AutostartDescTxt" Text="Automatically launch silently in background on system login" FontSize="10.5" Foreground="{StaticResource TextMuted}"/>
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" x:Name="AutostartCheck" Style="{StaticResource VisionToggleSwitch}" VerticalAlignment="Center" Checked="AutostartCheck_Changed" Unchecked="AutostartCheck_Changed"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- SECTION D: Open-Source Update Center -->
+                    <controls:UpdateCenterCard x:Name="UpdateCenter" Margin="0,0,0,14"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 3. Footer Actions -->
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" x:Name="ResetDefaultsBtn" Content="Reset Factory Defaults" Style="{StaticResource VisionPillBtn}" Background="#15F43F5E" BorderBrush="#33F43F5E" Foreground="#FB7185" Click="RestoreDefaults_Click"/>
+                <Button Grid.Column="2" x:Name="DoneCloseBtn" Content="Done &amp; Close" Style="{StaticResource VisionPillBtn}" Background="#3322D3EE" BorderBrush="{StaticResource CyanAccent}" Foreground="{StaticResource CyanAccent}" Click="CloseModalBtn_Click"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

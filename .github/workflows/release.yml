@@ -1,0 +1,87 @@
+name: Release MouseOrb
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $v = "${{ github.event.inputs.version }}".TrimStart('v')
+          } else {
+            $v = "${{ github.ref_name }}".TrimStart('v')
+          }
+          echo "version=$v" >> $env:GITHUB_OUTPUT
+          echo "tag=v$v" >> $env:GITHUB_OUTPUT
+
+      - name: Restore & Test
+        run: dotnet test MouseOrb.sln -c Release --nologo
+
+      - name: Publish Self-Contained (win-x64)
+        run: >
+          dotnet publish MouseOrb/MouseOrb.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=false
+          -p:Version=${{ steps.ver.outputs.version }}
+          -p:AssemblyVersion=${{ steps.ver.outputs.version }}.0
+          -p:FileVersion=${{ steps.ver.outputs.version }}.0
+          -o dist/self-contained
+
+      - name: Publish Framework-Dependent (win-x64)
+        run: >
+          dotnet publish MouseOrb/MouseOrb.csproj
+          -c Release
+          -r win-x64
+          --self-contained false
+          -p:Version=${{ steps.ver.outputs.version }}
+          -p:AssemblyVersion=${{ steps.ver.outputs.version }}.0
+          -p:FileVersion=${{ steps.ver.outputs.version }}.0
+          -o dist/framework-dependent
+
+      - name: Package ZIPs and Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/release | Out-Null
+          Compress-Archive -Path "dist/self-contained/*" -DestinationPath "dist/release/MouseOrb-win-x64.zip" -Force
+          Compress-Archive -Path "dist/framework-dependent/*" -DestinationPath "dist/release/MouseOrb-win-x64-framework-dependent.zip" -Force
+
+          $h1 = (Get-FileHash "dist/release/MouseOrb-win-x64.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $h2 = (Get-FileHash "dist/release/MouseOrb-win-x64-framework-dependent.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$h1  MouseOrb-win-x64.zip`n$h2  MouseOrb-win-x64-framework-dependent.zip" | Set-Content -Path "dist/release/SHA256SUMS.txt" -Encoding ASCII
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: MouseOrb ${{ steps.ver.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            dist/release/MouseOrb-win-x64.zip
+            dist/release/MouseOrb-win-x64-framework-dependent.zip
+            dist/release/SHA256SUMS.txt

@@ -1,0 +1,215 @@
+<Window x:Class="MouseOrb.Settings.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MouseOrb — Vision Glass Studio"
+        Width="1020" Height="700"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        FontFamily="{StaticResource VisionFontFamily}">
+
+    <!-- Outer Breathing Room Grid To Prevent Window Chrome Corner Clipping -->
+    <Grid x:Name="WindowOuterGrid" Margin="12">
+        <!-- Master Apple Vision Glass Shell -->
+        <Border x:Name="MasterShell"
+                CornerRadius="32"
+                Background="{StaticResource VoidBg}"
+                BorderThickness="1.2"
+                BorderBrush="{StaticResource GlassBorder}"
+                MouseLeftButtonDown="MasterShell_MouseDown">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="28" ShadowDepth="4" Color="#000000" Opacity="0.45"/>
+            </Border.Effect>
+
+        <Grid>
+            <!-- Master Interactive Content Grid (blurred when modal is active) -->
+            <Grid x:Name="MainContentGrid" Margin="20,10,20,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Vision Top Navigation Bar -->
+                    <RowDefinition Height="*"/>    <!-- Spatial Orbital Center Stage -->
+                    <RowDefinition Height="Auto"/> <!-- Vision Bottom Quick Controls -->
+                </Grid.RowDefinitions>
+
+            <!-- ── Top Vision Bar ──────────────────────────────────────── -->
+            <Grid Grid.Row="0" Margin="10,4,10,10" MouseLeftButtonDown="TitleBar_MouseDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Official MouseOrb Brand Lockup -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ContentControl x:Name="HeaderBrandHost" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
+                </StackPanel>
+
+                <!-- VisionOS Frosted Segmented Profile Controller -->
+                <Border Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="#12FFFFFF" CornerRadius="21" Padding="6,0,6,0"
+                        BorderBrush="#1EFFFFFF" BorderThickness="1" Height="42"
+                        SnapsToDevicePixels="True" UseLayoutRounding="True">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <ScrollViewer x:Name="ProfileScrollViewer" MaxWidth="400" Height="34"
+                                      HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                      Focusable="False" Padding="0" BorderThickness="0" VerticalAlignment="Center"
+                                      PreviewMouseWheel="ProfileScrollViewer_PreviewMouseWheel">
+                            <StackPanel x:Name="ProfilePillHost" Orientation="Horizontal" VerticalAlignment="Center" Height="34">
+                                <!-- Populated dynamically by ProfileBarController -->
+                            </StackPanel>
+                        </ScrollViewer>
+                        <Border x:Name="AddWorkspaceHost" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Window Actions & Macro Studio Trigger in Header -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="MacroStudioBtn" Style="{StaticResource VisionPillBtn}"
+                            Background="#18F59E0B" BorderBrush="#80F59E0B" Foreground="#F59E0B"
+                            Click="MacroStudioBtn_Click" Margin="0,0,10,0" Height="32" Padding="12,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Data="M13 2L3 14h9l-1 8 10-12h-9l1-8z" Fill="#F59E0B" Width="11" Height="11" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="MacroStudioBtnText" Text="Macro Studio" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- General Settings Modal Trigger -->
+                    <Button x:Name="GeneralSettingsBtn" Style="{StaticResource VisionWinBtn}" Width="32" Height="32" Margin="0,0,4,0" Click="GeneralSettingsBtn_Click"/>
+
+                    <Button x:Name="MinimizeBtn" Content="—" Style="{StaticResource VisionWinBtn}" Click="Minimize_Click" Margin="0,0,4,0"/>
+                    <Button x:Name="MaximizeBtn" Style="{StaticResource VisionWinBtn}" Click="Maximize_Click" Margin="0,0,4,0">
+                        <ContentControl x:Name="MaximizeIconHost" IsHitTestVisible="False" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="CloseBtn" Content="✕" Style="{StaticResource VisionWinBtn}" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- ── Spatial Orbital Stage ───────────────────────────────── -->
+            <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="680" Height="500">
+                <!-- Interactive Spatial Canvas for Planetary Nodes -->
+                <Canvas x:Name="SpatialOrbitCanvas" Width="680" Height="500" HorizontalAlignment="Center" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
+
+                <!-- The Central Sun: Frosted Vision Core (Compact 170px Geometry) -->
+                <Border Width="170" Height="170" CornerRadius="85"
+                        Background="#F0090D18"
+                        BorderThickness="1"
+                        BorderBrush="#33FFFFFF"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border.Effect>
+                        <DropShadowEffect x:Name="CenterSunShadow" BlurRadius="20" Color="#7C3AED" Opacity="0.22" ShadowDepth="0"/>
+                    </Border.Effect>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="145">
+                        <!-- Subtle Category Subheader -->
+                        <TextBlock x:Name="CenterCategoryLabel" Text="SYSTEM SHORTCUT" FontSize="8.5" FontWeight="Bold" Foreground="{StaticResource CyanAccent}" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+
+                        <!-- Main Action Headline -->
+                        <TextBlock x:Name="CenterActionTitle" Text="Capture Screen" FontSize="16" FontWeight="ExtraBold" Foreground="{StaticResource TextWhite}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,2"/>
+
+                        <!-- Action Description -->
+                        <TextBlock x:Name="CenterActionDesc" Text="Region screenshot clip." FontSize="9.5" Foreground="{StaticResource TextMuted}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="135" Margin="0,0,0,6"/>
+
+                        <!-- Action Hotkey -->
+                        <TextBlock x:Name="CenterActionHotkey" Text="Win + Shift + S" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource CyanAccent}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+
+                        <!-- Hub Action Button -->
+                        <Button x:Name="EditActionBtn" Style="{StaticResource VisionActionBtn}" Click="OpenInspector_Click"
+                                Height="28" Padding="14,0" HorizontalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
+                                      Fill="#CCFFFFFF" Width="9" Height="9" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="EditActionBtnText" Text="Edit Action" FontSize="10.5" FontWeight="SemiBold" Foreground="#FFFFFFFF" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Vision Pro Frosted Glass Inspector Overlay Sheet -->
+                <Border x:Name="SectorInspectorSheet"
+                        HorizontalAlignment="Right" VerticalAlignment="Stretch"
+                        Width="310" Margin="0,10,10,10"
+                        Background="#EA0A0D18"
+                        BorderBrush="{StaticResource GlassBorder}"
+                        BorderThickness="1"
+                        CornerRadius="24"
+                        Padding="16,16,10,16"
+                        Visibility="Collapsed"
+                        Opacity="0"
+                        RenderTransformOrigin="0.5,0.5">
+                    <Border.RenderTransform>
+                        <TranslateTransform x:Name="InspectorTranslate" X="0" Y="0"/>
+                    </Border.RenderTransform>
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="45" Color="#000000" Opacity="0.8" ShadowDepth="0"/>
+                    </Border.Effect>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
+                        <StackPanel x:Name="InspectorPanel">
+                            <!-- Populated dynamically by SectorInspectorController -->
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+
+            <!-- ── Vision Bottom Bar ───────────────────────────────────── -->
+            <Border Grid.Row="2" BorderBrush="#1AFFFFFF" BorderThickness="0,1,0,0" Padding="10,14,10,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Quick Controls -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="OrbitLayoutBtn" Style="{StaticResource VisionPillBtn}"
+                                Click="OrbitLayoutBtn_Click" ToolTip="Switch between Single Orbit (8 slots) and Dual Orbit (16 slots)" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path x:Name="OrbitLayoutIcon" Data="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 4a6 6 0 106 6 6 6 0 00-6-6z"
+                                      Stroke="{StaticResource TextMuted}" StrokeThickness="1.5" Width="11" Height="11" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="OrbitLayoutText" Text="Orbit: Single (8)" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="AutoSwitchBtn" Style="{StaticResource VisionPillBtn}"
+                                Click="AutoSwitchBtn_Click" ToolTip="Auto-activate this workspace when an application is in the foreground" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path x:Name="AutoSwitchIcon" Data="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"
+                                      Stroke="{StaticResource TextMuted}" StrokeThickness="1.6" Width="11" Height="11" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="AutoSwitchText" Text="Auto-Switch: Off" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="InteractionModeBtn" Style="{StaticResource VisionPillBtn}"
+                                Click="InteractionModeBtn_Click" ToolTip="Toggle Interaction Mode: Click vs Hover Auto-Trigger (Dwell Timer)" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path x:Name="InteractionModeIcon" Data="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 4v6l4 2"
+                                       Stroke="{StaticResource TextMuted}" StrokeThickness="1.6" Width="11" Height="11" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="InteractionModeText" Text="Mode: Click" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Backup Actions -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <Button x:Name="ExportBackupBtn" Style="{StaticResource VisionPillBtn}" Click="Export_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="ImportBackupBtn" Style="{StaticResource VisionPillBtn}" Click="Import_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Modal Frosted Blur & Dim Backdrop Overlay -->
+        <Border x:Name="ModalBackdrop"
+                CornerRadius="32"
+                Background="#B8050914"
+                BorderBrush="#35FFFFFF"
+                BorderThickness="1"
+                Visibility="Collapsed"
+                Opacity="0"
+                IsHitTestVisible="True"/>
+        </Grid>
+    </Border>
+    </Grid>
+</Window>
