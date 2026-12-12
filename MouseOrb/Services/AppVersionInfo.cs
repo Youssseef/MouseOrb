@@ -13,6 +13,7 @@ namespace MouseOrb.Services
         public const string RepositoryUrl = $"https://github.com/{GitHubOwner}/{GitHubRepo}";
         public const string ReleasesPageUrl = $"{RepositoryUrl}/releases/latest";
         public const string LatestReleaseApiUrl = $"https://api.github.com/repos/{GitHubOwner}/{GitHubRepo}/releases/latest";
+        public const string ReleasesListApiUrl = $"https://api.github.com/repos/{GitHubOwner}/{GitHubRepo}/releases?per_page=1";
 
         public static string CurrentVersion { get; } = ResolveVersion();
 

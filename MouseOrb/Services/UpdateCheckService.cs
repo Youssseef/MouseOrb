@@ -64,6 +64,19 @@ namespace MouseOrb.Services
                 }
 
                 using var response = await http.SendAsync(req, ct).ConfigureAwait(false);
+                if (response.StatusCode == System.Net.HttpStatusCode.NotFound && apiUrl == null)
+                {
+                    using var listReq = new HttpRequestMessage(HttpMethod.Get, AppVersionInfo.ReleasesListApiUrl);
+                    using var listResp = await http.SendAsync(listReq, ct).ConfigureAwait(false);
+                    if (listResp.IsSuccessStatusCode)
+                    {
+                        string listJson = await listResp.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+                        return ParseGitHubReleasesArrayJson(listJson, curVer);
+                    }
+                    res.ErrorMessage = "GitHub Releases unavailable (repo may be private).";
+                    return res;
+                }
+
                 if (!response.IsSuccessStatusCode)
                 {
                     res.ErrorMessage = $"HTTP {(int)response.StatusCode}";
@@ -78,6 +91,21 @@ namespace MouseOrb.Services
                 res.ErrorMessage = ex.Message;
                 return res;
             }
+        }
+
+        public static UpdateCheckResult ParseGitHubReleasesArrayJson(string json, string currentVersion)
+        {
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.ValueKind == JsonValueKind.Array && doc.RootElement.GetArrayLength() > 0)
+            {
+                return ParseGitHubReleaseJson(doc.RootElement[0].GetRawText(), currentVersion);
+            }
+            return new UpdateCheckResult
+            {
+                Success = true,
+                IsUpdateAvailable = false,
+                LatestVersion = currentVersion
+            };
         }
 
         public static UpdateCheckResult ParseGitHubReleaseJson(string json, string currentVersion)

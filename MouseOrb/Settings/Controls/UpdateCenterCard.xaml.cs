@@ -94,6 +94,14 @@ namespace MouseOrb.Settings.Controls
                     ? LocalizationService.Get("UpdateReadyToCheck")
                     : res.ReleaseNotes;
             }
+            else if (!res.Success)
+            {
+                _availableUpdate = null;
+                UpdateDetailsPanel.Visibility = Visibility.Visible;
+                DownloadProgressBar.Visibility = Visibility.Collapsed;
+                UpdateStatusLineTxt.Text = LocalizationService.Get("CheckFailed");
+                ReleaseNotesTxt.Text = res.ErrorMessage;
+            }
             else
             {
                 _availableUpdate = null;

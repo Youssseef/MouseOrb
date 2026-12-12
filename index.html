@@ -3,535 +3,512 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Download MouseOrb — Spatial Radial Gesture Utility for Windows</title>
+  <title>MouseOrb — Spatial 16-Action Radial Gesture Studio for Windows</title>
+  <meta name="description" content="Summon a 16-action spatial radial command ring under your cursor on Windows 10/11. Zero telemetry, MIT open source, PerMonitorV2 multi-screen precision, and Macro Studio.">
+  <meta name="keywords" content="MouseOrb, Windows radial menu, mouse gesture launcher, pie menu Windows, PerMonitorV2, open source Windows utility, spatial gesture studio, SparkGen, Youssef Wael">
+  <meta name="author" content="Youssef Wael">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050811">
+  <link rel="canonical" href="https://mouseorb.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://mouseorb.vercel.app/">
+  <link rel="alternate" hreflang="ar" href="https://mouseorb.vercel.app/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://mouseorb.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MouseOrb">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+  <meta property="og:url" content="https://mouseorb.vercel.app/">
+  <meta property="og:title" content="MouseOrb — Spatial 16-Action Radial Gesture Studio for Windows">
+  <meta property="og:description" content="Free MIT open-source radial gesture launcher for Windows 10/11. Zero telemetry, app-aware auto-switching, Macro Studio, and PerMonitorV2 DPI precision.">
+  <meta property="og:image" content="https://mouseorb.vercel.app/app.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MouseOrb — Spatial Radial Gesture Studio for Windows">
+  <meta name="twitter:description" content="Summon 16 context-aware shortcuts and macros right under your cursor. 100% open source and zero telemetry.">
+  <meta name="twitter:image" content="https://mouseorb.vercel.app/app.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MouseOrb",
+        "url": "https://mouseorb.vercel.app/",
+        "downloadUrl": "https://github.com/Youssseef/MouseOrb/releases/latest",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free MIT open-source 16-action spatial radial gesture launcher for Windows 10/11 with PerMonitorV2 multi-monitor precision, app-aware auto-switching, Macro Studio, and zero telemetry.",
+        "featureList": [
+          "16-action dual-orbit spatial radial HUD",
+          "App-aware automatic workspace switching",
+          "Visual multi-step Macro Studio",
+          "PerMonitorV2 mixed-DPI multi-monitor support",
+          "Zero telemetry and local-first storage",
+          "SHA-256 verified GitHub Releases in-app updater"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Youssef Wael",
+          "url": "https://www.youssefwael.com",
+          "sameAs": [
+            "https://www.linkedin.com/in/youssef-waell",
+            "https://github.com/Youssseef",
+            "https://www.behance.net/youssef-wael",
+            "https://www.figma.com/@youssefwael"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "SparkGen",
+          "url": "https://www.sparkgen.net/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is MouseOrb safe and telemetry-free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. MouseOrb is MIT open source, processes all mouse hooks locally in memory, and never collects usernames, hardware IDs, or analytics." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does MouseOrb work across multiple monitors with different DPI?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. MouseOrb uses PerMonitorV2 DPI awareness to render crisp vector rings on mixed setups like 4K (200%) and 1080p (125%) monitors." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an installer or .NET runtime?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No installer is needed. Download the Self-Contained ZIP, unzip anywhere, and run MouseOrb.exe with zero prerequisites." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
-  <!-- App Favicons -->
   <link rel="icon" type="image/svg+xml" href="emblem.svg">
   <link rel="icon" type="image/png" sizes="256x256" href="app.png">
-  <link rel="icon" type="image/x-icon" href="app.ico">
   <link rel="shortcut icon" href="app.ico">
   <link rel="apple-touch-icon" href="app.png">
 
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-
-  <style>
-    :root {
-      --font-sans: "Plus Jakarta Sans", "Segoe UI Variable Display", -apple-system, system-ui, sans-serif;
-      --font-mono: "Space Mono", "Consolas", monospace;
-    }
-
-    html, body {
-      max-width: 100vw;
-      overflow-x: clip;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: #050811;
-      color: #F8FAFC;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    /* Ambient Celestial Glows */
-    .ambient-glow-1 {
-      position: absolute;
-      top: -180px;
-      right: 25%;
-      width: 900px;
-      height: 520px;
-      background: radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(99, 102, 241, 0.12) 35%, rgba(139, 92, 246, 0.05) 60%, transparent 75%);
-      filter: blur(80px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .ambient-glow-2 {
-      position: absolute;
-      bottom: 10%;
-      left: -10%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
-      filter: blur(100px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Subtle Orbital Background Grid */
-    .bg-grid-subtle {
-      background-size: 40px 40px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    }
-
-    /* VisionOS Glass Card */
-    .vision-card {
-      background: rgba(13, 19, 33, 0.72);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .vision-card:hover {
-      border-color: rgba(34, 211, 238, 0.25);
-    }
-
-    /* Clean Normal-Sized Vision CTA Button */
-    .btn-vision-cta {
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      color: #FFFFFF;
-      font-weight: 600;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-      transition: all 0.2s ease;
-    }
-    .btn-vision-cta:hover {
-      background: rgba(34, 211, 238, 0.16);
-      border-color: rgba(34, 211, 238, 0.55);
-      color: #FFFFFF;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.2);
-    }
-    .btn-vision-cta:active {
-      transform: translateY(0);
-      background: rgba(34, 211, 238, 0.06);
-    }
-    .btn-vision-cta svg {
-      width: 18px !important;
-      height: 18px !important;
-      min-width: 18px !important;
-      min-height: 18px !important;
-      max-width: 18px !important;
-      max-height: 18px !important;
-    }
-
-    /* Radial Wheel Simulator Styles (Fluid Multi-Device Responsive Stage) */
-    .radial-stage-container {
-      position: relative;
-      width: 100%;
-      max-width: 400px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: visible;
-    }
-    .radial-stage-scaler {
-      position: relative;
-      width: 400px;
-      height: 400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-origin: center center;
-    }
-    .radial-stage {
-      position: relative;
-      width: 400px;
-      height: 400px;
-      margin: 0 auto;
-    }
-    @media (max-width: 440px) {
-      .radial-stage-scaler {
-        transform: scale(calc((100vw - 36px) / 400));
-      }
-      .radial-stage-container {
-        height: calc(100vw - 36px);
-      }
-    }
-    @media (min-width: 441px) {
-      .radial-stage-container {
-        height: 400px;
-      }
-    }
-    .radial-hub {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #0F172A 0%, #070B14 100%);
-      border: 1.5px solid rgba(34, 211, 238, 0.45);
-      box-shadow: 0 0 36px rgba(34, 211, 238, 0.4), inset 0 0 20px rgba(34, 211, 238, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-      transition: all 0.3s ease;
-    }
-    .radial-satellite {
-      position: absolute;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #94A3B8;
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 5;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-    .radial-satellite:hover, .radial-satellite.active {
-      transform: scale(1.18);
-      background: rgba(6, 182, 212, 0.2);
-      border-color: rgba(34, 211, 238, 0.8);
-      color: #22D3EE;
-      box-shadow: 0 0 28px rgba(34, 211, 238, 0.55);
-    }
-    .orbit-ring {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 310px;
-      height: 310px;
-      border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.12);
-      pointer-events: none;
-      animation: spinSlow 90s linear infinite;
-    }
-    @keyframes spinSlow {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="web/landing.css?v=6">
 </head>
-<body class="bg-grid-subtle flex flex-col relative selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="flex flex-col relative selection:bg-cyan-500/30 selection:text-cyan-200">
   <div class="ambient-glow-1"></div>
   <div class="ambient-glow-2"></div>
 
-  <!-- Header Navigation: Full Official Logo Brand Lockup -->
-  <header class="h-[68px] bg-[#070B14]/75 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-10 flex items-center justify-between sticky top-0 z-30">
-    <div class="flex items-center select-none">
-      <img src="logo.svg" alt="MouseOrb" class="h-7 sm:h-8 w-auto object-contain select-none" onerror="this.src='app.png'">
-    </div>
+  <!-- 1. Sticky VisionOS Header -->
+  <header class="h-[68px] bg-[#070B14]/80 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-10 flex items-center justify-between sticky top-0 z-30">
+    <a href="#" class="flex items-center gap-3 select-none">
+      <img src="logo.svg" alt="MouseOrb" class="h-7 sm:h-8 w-auto object-contain" onerror="this.src='app.png'">
+    </a>
 
-    <div class="flex items-center gap-3">
-      <button onclick="toggleLang()" class="min-h-[44px] min-w-[44px] px-3.5 text-xs font-semibold rounded-xl border border-white/[0.08] hover:border-cyan-500/40 text-slate-300 hover:text-cyan-400 flex items-center justify-center transition-colors select-none" id="langBtn" aria-label="Toggle Language">
-        <span id="langBtnText">العربية</span>
+    <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
+      <a href="#features" data-i18n="navFeatures" class="hover:text-cyan-400 transition-colors py-2">Features</a>
+      <a href="#workflows" data-i18n="navWorkflows" class="hover:text-cyan-400 transition-colors py-2">Workflows</a>
+      <a href="#privacy" data-i18n="navPrivacy" class="hover:text-cyan-400 transition-colors py-2">Privacy</a>
+      <a href="#download" data-i18n="navDownload" class="hover:text-cyan-400 transition-colors py-2">Download</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a href="https://github.com/Youssseef/MouseOrb" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3.5 text-xs font-semibold rounded-xl border border-white/[0.08] hover:border-cyan-500/40 text-slate-300 hover:text-white flex items-center gap-2 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <span class="hidden sm:inline">GitHub</span>
+      </a>
+      <button onclick="window.MouseOrbI18n.toggle()" class="min-h-[44px] min-w-[44px] px-3.5 text-xs font-semibold rounded-xl border border-white/[0.08] hover:border-cyan-500/40 text-slate-300 hover:text-cyan-400 flex items-center justify-center transition-colors select-none" aria-label="Toggle Language">
+        <span data-i18n="langBtnText">العربية</span>
       </button>
     </div>
   </header>
 
-  <!-- Hero Content Stage: Text & Download on Left, Interactive Simulation on Right -->
-  <main class="flex-1 flex flex-col px-4 sm:px-8 py-8 sm:py-16 z-10 max-w-6xl mx-auto w-full">
-    
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center mb-12 sm:mb-16">
-      
-      <!-- Left Column: Title, Description, and Download Action Box (7 of 12 cols) -->
-      <div class="lg:col-span-7 flex flex-col items-start text-left rtl:text-right">
-        
-        <!-- Main Headline -->
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15] mb-3 sm:mb-4 text-left rtl:text-right" id="heroTitle">
-          High-Precision Spatial Gestures for Windows
-        </h1>
+  <main class="flex-1 flex flex-col px-4 sm:px-8 py-10 sm:py-16 z-10 max-w-6xl mx-auto w-full gap-16 sm:gap-24">
 
-        <!-- Subtitle -->
-        <p class="text-slate-400 text-xs sm:text-base mb-6 sm:mb-8 leading-relaxed font-normal max-w-xl text-left rtl:text-right" id="heroDesc">
-          Summon responsive radial command rings under your cursor with micro-dwell or hold gestures. Boost workflow velocity in any Windows app with zero latency and zero registry footprints.
-        </p>
+    <!-- 2. Value-First Hero + Interactive Multi-Workspace Simulator -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-6 flex flex-col items-start">
+        <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.12] mb-4">Your Mouse Just Became a 16-Action Command Ring</h1>
+        <p data-i18n="heroDesc" class="text-slate-300 text-sm sm:text-base mb-7 leading-relaxed max-w-xl">Stop dragging your cursor across 4K or dual monitors to hunt menus. Summon context-aware shortcuts, macros, and app controls right under your cursor with 0.0% idle CPU.</p>
 
-        <!-- Download Action Glass Box -->
-        <div class="vision-card p-4 sm:p-5 w-full max-w-md mb-2">
-          <a href="https://github.com/Youssseef/MouseOrb/releases/latest" target="_blank" rel="noopener noreferrer" id="downloadMainBtn" onclick="onDownloadClick(event)" class="btn-vision-cta flex items-center justify-center gap-2.5 w-full h-12 px-4 text-sm font-semibold text-center mb-3 group cursor-pointer select-none">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 flex-shrink-0 group-hover:translate-y-0.5 transition-transform" style="width: 18px; height: 18px; min-width: 18px; min-height: 18px; max-width: 18px; max-height: 18px;">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span id="downloadBtnText" class="tracking-tight text-white font-semibold text-sm">Download MouseOrb for Windows</span>
-          </a>
-          
-          <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono px-0.5">
-            <span id="downloadSubtext">Windows 11 / 10 (64-bit) • Portable</span>
-            <span class="text-cyan-400 font-semibold" id="downloadFileSize">GitHub Releases</span>
+        <div class="vision-card p-5 w-full max-w-md mb-3 sm:mb-0">
+          <div class="flex flex-col sm:flex-row gap-2.5 mb-3">
+            <a href="https://github.com/Youssseef/MouseOrb/releases/latest" target="_blank" rel="noopener noreferrer" id="downloadMainBtn" class="btn-vision-cta flex-1 flex items-center justify-center gap-2.5 min-h-[48px] px-4 text-sm font-semibold">
+              <svg class="w-4 h-4 text-cyan-300 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="downloadBtnText">Download for Windows</span>
+            </a>
+            <a href="https://github.com/Youssseef/MouseOrb" target="_blank" rel="noopener noreferrer" class="min-h-[48px] px-4 rounded-xl border border-white/[0.12] bg-white/[0.04] hover:border-cyan-400/50 text-xs font-semibold text-white flex items-center justify-center gap-2 transition-colors">
+              <span data-i18n="viewSourceBtn">View Source</span>
+            </a>
           </div>
-
-          <div class="mt-3 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2 text-[11px] text-slate-400 font-mono">
-            <span class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400 flex-shrink-0" style="width: 14px; height: 14px; min-width: 14px; min-height: 14px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span id="integrityLabel">MIT Open Source • Zero Telemetry</span>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+            <span data-i18n="downloadSubtext">Windows 11 / 10 (64-bit) • Portable</span>
+            <span id="downloadFileSize" class="text-cyan-400 font-semibold">GitHub Releases</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-slate-300 font-mono">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="integrityLabel">MIT Open Source • Windows 10/11 • Zero Telemetry</span>
             </span>
-            <a href="https://github.com/Youssseef/MouseOrb" target="_blank" rel="noopener noreferrer" id="viewSourceLink" class="text-cyan-400 hover:text-cyan-300 underline flex-shrink-0">GitHub</a>
           </div>
         </div>
 
-        <!-- Mobile Visitor Helper: Copy Link / Send to PC -->
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] w-full max-w-md sm:hidden text-xs text-slate-400 mb-2">
-          <span class="flex items-center gap-1.5 font-mono text-[11px]">
-            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
-            <span id="mobileNoticeText">Windows desktop utility</span>
+        <!-- Mobile Quick Copy-Link Helper -->
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] w-full max-w-md sm:hidden text-xs text-slate-300">
+          <span class="flex items-center gap-2 font-mono text-[11px]">
+            <svg class="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+            <span data-i18n="mobileNoticeText">Windows 10/11 Desktop App</span>
           </span>
-          <button onclick="copyPageLink(this)" class="px-2.5 py-1 text-[11px] font-semibold text-cyan-400 hover:text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 rounded-lg border border-cyan-500/30 transition-colors flex items-center gap-1 min-h-[36px] select-none">
-            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="9" y="9" width="13" height="13" rx="2" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke-width="2"/></svg>
-            <span id="copyLinkBtnText">Copy Link for PC</span>
+          <button type="button" onclick="window.MouseOrbI18n.copyPageLink(this)" class="min-h-[38px] px-3 text-[11px] font-semibold text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 rounded-lg border border-cyan-500/30 transition-colors flex-shrink-0">
+            <span data-i18n="copyLinkBtnText">Copy Link for PC</span>
           </button>
         </div>
-
       </div>
 
-      <!-- Right Column: Interactive Spatial Radial Simulation (5 of 12 cols) -->
-      <div class="lg:col-span-5 flex flex-col items-center justify-center w-full">
+      <!-- Interactive Radial Orb -->
+      <div class="lg:col-span-6 flex flex-col items-center">
+
         <div class="radial-stage-container">
           <div class="radial-stage-scaler">
-            <div class="radial-stage" id="radialSimStage">
+            <div class="radial-stage" dir="ltr" onmouseleave="window.MouseOrbSim.blurNode()">
               <div class="orbit-ring"></div>
-              
-              <!-- Authentic Transparent Vector Emblem Centered Inside Hub -->
-              <div class="radial-hub" id="radialHub">
-                <img src="emblem.svg" alt="MouseOrb Core" class="w-[72px] h-[72px] object-contain drop-shadow-[0_0_20px_rgba(34,211,238,0.7)] select-none pointer-events-none" style="width: 72px; height: 72px;" onerror="this.src='app.png'">
+              <div class="radial-hub cursor-pointer" onclick="window.MouseOrbSim.clearPin()">
+                <img src="emblem.svg" alt="MouseOrb Core" class="w-8 h-8 object-contain mb-1 pointer-events-none" onerror="this.src='app.png'">
+                <div class="flex items-center justify-center gap-1 w-full">
+                  <button type="button" onclick="event.stopPropagation(); window.MouseOrbSim.cycleWorkspace(-1)" class="text-slate-400 hover:text-white p-0.5 transition-colors flex-shrink-0" aria-label="Previous Workspace"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+                  <div id="hubTitle" class="text-[11px] font-bold text-white leading-tight truncate max-w-[84px]">Workspace</div>
+                  <button type="button" onclick="event.stopPropagation(); window.MouseOrbSim.cycleWorkspace(1)" class="text-slate-400 hover:text-white p-0.5 transition-colors flex-shrink-0" aria-label="Next Workspace"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+                </div>
+                <div id="hubSub" class="text-[9px] font-mono text-slate-400 leading-tight mt-0.5 truncate max-w-[92px]">8 Actions</div>
               </div>
-
-              <!-- 8 Satellite Spoke Nodes (Calibrated for 400px stage at radius 155px) -->
-              <div class="radial-satellite" style="top: 17px; left: 172px;" data-title="Browser Fleet" onclick="activateSatellite('Browser Fleet', this)" ontouchend="activateSatellite('Browser Fleet', this)" onmouseenter="activateSatellite('Browser Fleet', this)" role="button" aria-label="Browser Fleet">
-                <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
-              <div class="radial-satellite" style="top: 62px; left: 282px;" data-title="Developer Fleet" onclick="activateSatellite('Developer Fleet', this)" ontouchend="activateSatellite('Developer Fleet', this)" onmouseenter="activateSatellite('Developer Fleet', this)" role="button" aria-label="Developer Fleet">
-                <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              </div>
-              <div class="radial-satellite" style="top: 172px; left: 327px;" data-title="Creative Fleet" onclick="activateSatellite('Creative Fleet', this)" ontouchend="activateSatellite('Creative Fleet', this)" onmouseenter="activateSatellite('Creative Fleet', this)" role="button" aria-label="Creative Fleet">
-                <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"/></svg>
-              </div>
-              <div class="radial-satellite" style="top: 282px; left: 282px;" data-title="Media Controls" onclick="activateSatellite('Media Controls', this)" ontouchend="activateSatellite('Media Controls', this)" onmouseenter="activateSatellite('Media Controls', this)" role="button" aria-label="Media Controls">
-                <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              </div>
-              <div class="radial-satellite" style="top: 327px; left: 172px;" data-title="Task Switcher" onclick="activateSatellite('Task Switcher', this)" ontouchend="activateSatellite('Task Switcher', this)" onmouseenter="activateSatellite('Task Switcher', this)" role="button" aria-label="Task Switcher">
-                <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
-              </div>
-              <div class="radial-satellite" style="top: 282px; left: 62px;" data-title="Snip & Capture" onclick="activateSatellite('Snip & Capture', this)" ontouchend="activateSatellite('Snip & Capture', this)" onmouseenter="activateSatellite('Snip & Capture', this)" role="button" aria-label="Snip & Capture">
-                <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-              </div>
-              <div class="radial-satellite" style="top: 172px; left: 17px;" data-title="Quick Launcher" onclick="activateSatellite('Quick Launcher', this)" ontouchend="activateSatellite('Quick Launcher', this)" onmouseenter="activateSatellite('Quick Launcher', this)" role="button" aria-label="Quick Launcher">
-                <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              </div>
-              <div class="radial-satellite" style="top: 62px; left: 62px;" data-title="Preferences" onclick="activateSatellite('Preferences', this)" ontouchend="activateSatellite('Preferences', this)" onmouseenter="activateSatellite('Preferences', this)" role="button" aria-label="Preferences">
-                <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-              </div>
+              <button class="radial-satellite" style="top: 17px; left: 172px;" onclick="window.MouseOrbSim.focusNode(0, true)" onmouseenter="window.MouseOrbSim.focusNode(0)" onmouseleave="window.MouseOrbSim.blurNode()" aria-label="Action 1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></button>
+              <button class="radial-satellite" style="top: 62px; left: 282px;" onclick="window.MouseOrbSim.focusNode(1, true)" onmouseenter="window.MouseOrbSim.focusNode(1)" onmouseleave="window.MouseOrbSim.blurNode()" aria-label="Action 2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></button>
+              <button class="radial-satellite" style="top: 172px; left: 327px;" onclick="window.MouseOrbSim.focusNode(2, true)" onmouseenter="window.MouseOrbSim.focusNode(2)" onmouseleave="window.MouseOrbSim.blurNode()" aria-label="Action 3"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg></button>
+              <button class="radial-satellite" style="top: 282px; left: 282px;" onclick="window.MouseOrbSim.focusNode(3, true)" onmouseenter="window.MouseOrbSim.focusNode(3)" onmouseleave="window.MouseOrbSim.blurNode()" aria-label="Action 4"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+              <button class="radial-satellite" style="top: 327px; left: 172px;" onclick="window.MouseOrbSim.focusNode(4, true)" onmouseenter="window.MouseOrbSim.focusNode(4)" onmouseleave="window.MouseOrbSim.blurNode()" aria-label="Action 5"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></button>
+              <button class="radial-satellite" style="top: 282px; left: 62px;" onclick="window.MouseOrbSim.focusNode(5, true)" onmouseenter="window.MouseOrbSim.focusNode(5)" onmouseleave="window.MouseOrbSim.blurNode()" aria-label="Action 6"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
+              <button class="radial-satellite" style="top: 172px; left: 17px;" onclick="window.MouseOrbSim.focusNode(6, true)" onmouseenter="window.MouseOrbSim.focusNode(6)" onmouseleave="window.MouseOrbSim.blurNode()" aria-label="Action 7"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></button>
+              <button class="radial-satellite" style="top: 62px; left: 62px;" onclick="window.MouseOrbSim.focusNode(7, true)" onmouseenter="window.MouseOrbSim.focusNode(7)" onmouseleave="window.MouseOrbSim.blurNode()" aria-label="Action 8"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg></button>
             </div>
           </div>
         </div>
-        <div class="text-[12px] font-mono text-cyan-400 mt-4 sm:mt-6 text-center select-none" id="activeNodeText">Tap or hover over any spoke node to preview actions</div>
+        <div id="activeNodeText" data-i18n="simPrompt" class="text-xs font-mono text-cyan-400 mt-4 text-center select-none">Hover or tap any spoke node to preview</div>
+      </div>
+    </section>
+
+    <!-- 3. Value Proposition Strip -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="vision-card p-6">
+        <div class="text-sm font-bold text-cyan-300 mb-1.5" data-i18n="val1Title">0px Cursor Travel</div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="val1Desc">Actions bloom directly around your pointer — eliminate repetitive wrist travel across wide and dual screens.</p>
+      </div>
+      <div class="vision-card p-6">
+        <div class="text-sm font-bold text-emerald-300 mb-1.5" data-i18n="val2Title">0.0% Idle CPU &amp; &lt;18 MB</div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="val2Desc">Native .NET 8 WPF + Win32 WH_MOUSE_LL hooks. Zero Electron bloat and zero lag in games.</p>
+      </div>
+      <div class="vision-card p-6">
+        <div class="text-sm font-bold text-sky-300 mb-1.5" data-i18n="val3Title">Local-First &amp; Zero PII</div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="val3Desc">All profiles, macros, and custom icons stay on your PC. No sign-ups, no analytics, no killswitches.</p>
+      </div>
+    </section>
+
+    <!-- 4. Asymmetric VisionOS Feature Bento -->
+    <section id="features">
+      <div class="text-center mb-8">
+        <div data-i18n="featuresEyebrow" class="text-[11px] font-mono font-bold text-cyan-400 tracking-widest uppercase mb-2">CAPABILITIES</div>
+        <h2 data-i18n="featuresHeading" class="text-2xl sm:text-3xl font-extrabold text-white">Built for Speed, Precision, and Full Control</h2>
       </div>
 
-    </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Bento 1 (7 cols): Spatial Dual-Orbit HUD -->
+        <div class="lg:col-span-7 vision-card p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="flex-1">
+            <div data-i18n="bento1Badge" class="inline-flex items-center gap-2 text-[10px] font-mono font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-2.5 py-1 rounded-lg mb-3">8 -&gt; 16 SECTORS</div>
+            <h3 data-i18n="f1Title" class="text-lg font-bold text-white mb-2">Spatial Dual-Orbit HUD</h3>
+            <p data-i18n="f1Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Configure 8 inner core actions or expand to 16 dual-orbit sectors. Cycle workspaces instantly with your scroll wheel.</p>
+          </div>
+          <div class="w-full sm:w-36 h-36 self-center flex-shrink-0 rounded-2xl bg-[#070B14]/80 border border-white/[0.07] flex items-center justify-center relative">
+            <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="50" stroke="rgba(129,140,248,0.3)" stroke-width="1" stroke-dasharray="4 4"/>
+              <circle cx="60" cy="60" r="32" stroke="rgba(34,211,238,0.45)" stroke-width="1.2"/>
+              <circle cx="60" cy="60" r="12" fill="rgba(34,211,238,0.16)" stroke="#22D3EE" stroke-width="1.5"/>
+              <circle cx="60" cy="10" r="3.5" fill="#818CF8"/><circle cx="95" cy="25" r="3.5" fill="#818CF8"/><circle cx="110" cy="60" r="3.5" fill="#818CF8"/><circle cx="95" cy="95" r="3.5" fill="#818CF8"/><circle cx="60" cy="110" r="3.5" fill="#818CF8"/><circle cx="25" cy="95" r="3.5" fill="#818CF8"/><circle cx="10" cy="60" r="3.5" fill="#818CF8"/><circle cx="25" cy="25" r="3.5" fill="#818CF8"/>
+              <circle cx="60" cy="28" r="4" fill="#22D3EE"/><circle cx="92" cy="60" r="4" fill="#22D3EE"/><circle cx="60" cy="92" r="4" fill="#22D3EE"/><circle cx="28" cy="60" r="4" fill="#22D3EE"/>
+            </svg>
+          </div>
+        </div>
 
-    <!-- Architecture & Performance Specs Grid -->
-    <div class="w-full mb-10 sm:mb-14 text-left">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
-        <div class="vision-card p-3 sm:p-4">
-          <div class="text-[10px] font-mono text-cyan-400 uppercase tracking-wider mb-1 truncate" id="spec1Title">ARCHITECTURE</div>
-          <div class="text-xs sm:text-sm font-bold text-white mb-0.5">Windows x64</div>
-          <div class="text-[10px] sm:text-[11px] text-slate-400 leading-tight" id="spec1Desc">Portable zero-install</div>
+        <!-- Bento 2 (5 cols): App-Aware Auto-Switch -->
+        <div class="lg:col-span-5 vision-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center mb-4"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <h3 data-i18n="f2Title" class="text-lg font-bold text-white mb-2">App-Aware Auto-Switch</h3>
+            <p data-i18n="f2Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">Automatically swaps your radial ring when you focus VS Code, Figma, Chrome, Photoshop, or any custom .exe.</p>
+          </div>
+          <div dir="ltr" class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/35 text-cyan-300">code.exe</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300">figma.exe</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300">chrome.exe</span>
+          </div>
         </div>
-        <div class="vision-card p-3 sm:p-4">
-          <div class="text-[10px] font-mono text-cyan-400 uppercase tracking-wider mb-1 truncate" id="spec2Title">FRAMEWORK</div>
-          <div class="text-xs sm:text-sm font-bold text-white mb-0.5">.NET 8 WPF</div>
-          <div class="text-[10px] sm:text-[11px] text-slate-400 leading-tight" id="spec2Desc">Direct3D accelerated</div>
+
+        <!-- Bento 3 (5 cols): Visual Macro Studio -->
+        <div class="lg:col-span-5 vision-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center mb-4"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <h3 data-i18n="f3Title" class="text-lg font-bold text-white mb-2">Visual Macro Studio</h3>
+            <p data-i18n="f3Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">Record live keystrokes or chain key combos, millisecond delays, and text snippets into reusable 1-click automations.</p>
+          </div>
+          <div dir="ltr" class="flex items-center gap-1.5 text-[11px] font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">Ctrl+C</span>
+            <span class="text-slate-500">-&gt;</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300">150ms</span>
+            <span class="text-slate-500">-&gt;</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">Ctrl+V</span>
+          </div>
         </div>
-        <div class="vision-card p-3 sm:p-4">
-          <div class="text-[10px] font-mono text-cyan-400 uppercase tracking-wider mb-1 truncate" id="spec3Title">MEMORY FOOTPRINT</div>
-          <div class="text-xs sm:text-sm font-bold text-white mb-0.5">&lt; 18 MB RAM</div>
-          <div class="text-[10px] sm:text-[11px] text-slate-400 leading-tight" id="spec3Desc">Ultra-lean background</div>
+
+        <!-- Bento 4 (7 cols): PerMonitorV2 Multi-Screen -->
+        <div class="lg:col-span-7 vision-card p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="flex-1">
+            <div data-i18n="bento4Badge" class="inline-flex items-center gap-2 text-[10px] font-mono font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg mb-3">PERMONITORV2 DPI</div>
+            <h3 data-i18n="f4Title" class="text-lg font-bold text-white mb-2">PerMonitorV2 Multi-Screen</h3>
+            <p data-i18n="f4Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Vector-crisp rendering across mixed-DPI monitors (e.g., 4K 200% + 1080p 125%) with negative coordinate &amp; edge clamping.</p>
+          </div>
+          <div dir="ltr" class="w-full sm:w-auto h-36 self-center px-5 flex items-end justify-center gap-3 flex-shrink-0 pb-4 pt-5 rounded-2xl bg-[#070B14]/80 border border-white/[0.07] font-mono text-[10px]">
+            <div class="w-24 h-20 rounded-xl border border-cyan-400/50 bg-cyan-500/10 flex flex-col items-center justify-center text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.12)]"><span class="text-xs font-bold">4K</span><span class="text-slate-400">200%</span></div>
+            <div class="w-20 h-14 rounded-xl border border-white/20 bg-white/[0.04] flex flex-col items-center justify-center text-slate-200"><span class="text-[11px] font-bold">1080p</span><span class="text-slate-400">125%</span></div>
+          </div>
         </div>
-        <div class="vision-card p-3 sm:p-4">
-          <div class="text-[10px] font-mono text-cyan-400 uppercase tracking-wider mb-1 truncate" id="spec4Title">LATENCY</div>
-          <div class="text-xs sm:text-sm font-bold text-white mb-0.5">&lt; 0.1 ms Hook</div>
-          <div class="text-[10px] sm:text-[11px] text-slate-400 leading-tight" id="spec4Desc">Win32 Raw Input Hook</div>
+
+        <!-- Bento 5 (6 cols): Click, Hover & Exclusions -->
+        <div class="lg:col-span-6 vision-card p-6 flex items-start gap-4">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="7"/><line x1="12" y1="6" x2="12" y2="10"/></svg></div>
+          <div>
+            <h3 data-i18n="f5Title" class="text-base font-bold text-white mb-1.5">Click, Hover &amp; Exclusions</h3>
+            <p data-i18n="f5Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Pick instant click release, hands-free 600ms hover-dwell, or Alt+Q hotkey — plus process blacklists for full-screen games.</p>
+          </div>
+        </div>
+
+        <!-- Bento 6 (6 cols): 1-Click Verified Updates -->
+        <div class="lg:col-span-6 vision-card p-6 flex items-start gap-4">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div>
+            <h3 data-i18n="f6Title" class="text-base font-bold text-white mb-1.5">1-Click Verified Updates</h3>
+            <p data-i18n="f6Desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Built-in GitHub Releases updater downloads in-app and verifies SHA256SUMS.txt before swapping binaries.</p>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 3-Step Setup Walkthrough -->
-    <div class="w-full text-left mb-10 sm:mb-14">
-      <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 sm:mb-5 text-center font-mono" id="stepsHeading">3-STEP QUICK START GUIDE</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-        <!-- Step 1 -->
-        <div class="vision-card p-4 sm:p-6">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold text-xs sm:text-sm mb-3 sm:mb-4">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
-          </div>
-          <h3 class="text-sm font-bold text-white mb-1.5" id="step1Title">1. Extract Package</h3>
-          <p class="text-xs text-slate-400 leading-relaxed" id="step1Desc">Unzip the archive to any folder on your device. Zero installers or administrative rights needed.</p>
+    <!-- 5. Interactive App-Focus Workflows Showcase -->
+    <section id="workflows">
+      <div class="text-center mb-8">
+        <div data-i18n="wfEyebrow" class="text-[11px] font-mono font-bold text-cyan-400 tracking-widest uppercase mb-2">WORKFLOWS</div>
+        <h2 data-i18n="wfHeading" class="text-2xl sm:text-3xl font-extrabold text-white">Adapts to Every App You Open</h2>
+      </div>
+
+      <div class="vision-card p-5 sm:p-7">
+        <!-- App Focus Switcher Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+          <button type="button" data-wf-btn="dev" onclick="window.MouseOrbSim.setWorkflow('dev')" class="wf-app-pill active flex items-center justify-between px-4 py-3 rounded-xl border text-start transition-all">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+              <div>
+                <div data-i18n="wfTabDev" class="text-xs font-bold text-white">Developers</div>
+                <div class="text-[10px] font-mono text-slate-400">code.exe</div>
+              </div>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-cyan-400 wf-dot"></span>
+          </button>
+
+          <button type="button" data-wf-btn="design" onclick="window.MouseOrbSim.setWorkflow('design')" class="wf-app-pill flex items-center justify-between px-4 py-3 rounded-xl border text-start transition-all">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-purple-500/15 border border-purple-500/35 text-purple-300 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"/></svg></div>
+              <div>
+                <div data-i18n="wfTabDesign" class="text-xs font-bold text-white">Designers</div>
+                <div class="text-[10px] font-mono text-slate-400">figma.exe</div>
+              </div>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-purple-400 wf-dot"></span>
+          </button>
+
+          <button type="button" data-wf-btn="power" onclick="window.MouseOrbSim.setWorkflow('power')" class="wf-app-pill flex items-center justify-between px-4 py-3 rounded-xl border text-start transition-all">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-300 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
+              <div>
+                <div data-i18n="wfTabPower" class="text-xs font-bold text-white">Power Users</div>
+                <div class="text-[10px] font-mono text-slate-400">Windows</div>
+              </div>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-amber-400 wf-dot"></span>
+          </button>
         </div>
-        <!-- Step 2 -->
-        <div class="vision-card p-4 sm:p-6">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold text-xs sm:text-sm mb-3 sm:mb-4">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+
+        <!-- Active App Stage -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-5 border-t border-white/[0.06]">
+          <div class="lg:col-span-6">
+            <div id="wfBadge" class="text-[11px] font-mono font-semibold text-cyan-400 mb-1.5">Auto-Switched on code.exe</div>
+            <h3 id="wfTitle" class="text-lg sm:text-xl font-bold text-white mb-2">Ship Faster Inside VS Code &amp; Terminals</h3>
+            <p id="wfDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Format code, toggle terminals, chain Git macros, and launch Task Manager without leaving your mouse hand.</p>
           </div>
-          <h3 class="text-sm font-bold text-white mb-1.5" id="step2Title">2. Launch Executable</h3>
-          <p class="text-xs text-slate-400 leading-relaxed" id="step2Desc">Double-click MouseOrb.exe. It starts silently in your Windows system tray ready for input.</p>
-        </div>
-        <!-- Step 3 -->
-        <div class="vision-card p-4 sm:p-6">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono font-bold text-xs sm:text-sm mb-3 sm:mb-4">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="7"/><line x1="12" y1="6" x2="12" y2="10"/></svg>
-          </div>
-          <h3 class="text-sm font-bold text-white mb-1.5" id="step3Title">3. Summon Radial Wheel</h3>
-          <p class="text-xs text-slate-400 leading-relaxed" id="step3Desc">Hold Right-Click (or press Alt+Q) anywhere on screen to summon your high-speed radial orb.</p>
+          <div id="wfKeycaps" dir="ltr" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- 6. Open-Source Transparency & Zero-Telemetry Proof -->
+    <section id="privacy" class="vision-card p-6 sm:p-8 border-emerald-500/20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div data-i18n="trustEyebrow" class="text-[11px] font-mono font-bold text-emerald-400 tracking-widest uppercase mb-1.5">TRANSPARENCY &amp; SECURITY</div>
+          <h2 data-i18n="trustHeading" class="text-xl sm:text-2xl font-extrabold text-white mb-2">Global Mouse Hooks Demand Complete Trust</h2>
+          <p data-i18n="trustDesc" class="text-sm text-slate-300 mb-5">MouseOrb is 100% open source under the MIT License so anyone can audit every line of hook and network code.</p>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust1">Hooks stay 100% in memory locally — never logged or transmitted.</span></li>
+            <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust2">Update Center sends zero query parameters — only public GitHub Releases.</span></li>
+            <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="trust3">CI builds both ZIPs and SHA256SUMS.txt transparently on GitHub Actions.</span></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-5 rounded-2xl bg-[#070B14]/75 border border-white/[0.07] divide-y divide-white/[0.06] overflow-hidden text-xs">
+          <a href="https://github.com/Youssseef/MouseOrb/blob/main/MouseOrb/Core/MouseHook.cs" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3.5 hover:bg-white/[0.04] transition-colors group">
+            <div><div class="font-mono font-semibold text-white group-hover:text-cyan-300">MouseHook.cs</div><div data-i18n="auditHookDesc" class="text-[11px] text-slate-400">Win32 WH_MOUSE_LL hook</div></div>
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-cyan-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="https://github.com/Youssseef/MouseOrb/blob/main/MouseOrb/Services/UpdateCheckService.cs" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3.5 hover:bg-white/[0.04] transition-colors group">
+            <div><div class="font-mono font-semibold text-white group-hover:text-cyan-300">UpdateCheckService.cs</div><div data-i18n="auditUpdateDesc" class="text-[11px] text-slate-400">Zero-PII GitHub Releases check</div></div>
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-cyan-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="https://github.com/Youssseef/MouseOrb/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3.5 hover:bg-white/[0.04] transition-colors group">
+            <div><div class="font-mono font-semibold text-white group-hover:text-cyan-300">SECURITY.md</div><div data-i18n="auditSecDesc" class="text-[11px] text-slate-400">Privacy &amp; disclosure policy</div></div>
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-cyan-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+          <a href="https://github.com/Youssseef/MouseOrb/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3.5 hover:bg-white/[0.04] transition-colors group">
+            <div><div class="font-mono font-semibold text-white group-hover:text-cyan-300">LICENSE</div><div data-i18n="auditLicDesc" class="text-[11px] text-slate-400">Permissive MIT License</div></div>
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-cyan-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Dual Download Matrix + 3-Step Quick Start -->
+    <section id="download">
+      <div class="text-center mb-8">
+        <div data-i18n="dlEyebrow" class="text-[11px] font-mono font-bold text-cyan-400 tracking-widest uppercase mb-2">GET MOUSEORB</div>
+        <h2 data-i18n="dlHeading" class="text-2xl sm:text-3xl font-extrabold text-white">Ready in 30 Seconds. Portable &amp; Reversible.</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="vision-card p-6 border-cyan-500/30 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 data-i18n="dlSelfTitle" class="text-base font-bold text-white">Self-Contained Bundle (Recommended)</h3>
+              <span id="dlSelfSize" data-i18n="dlSelfBadge" class="text-[11px] font-mono text-cyan-300">GitHub Release</span>
+            </div>
+            <p data-i18n="dlSelfDesc" class="text-xs sm:text-sm text-slate-300 mb-5">Includes everything needed to run on any Windows 10/11 PC with zero runtime prerequisites.</p>
+          </div>
+          <a id="dlSelfBtn" href="https://github.com/Youssseef/MouseOrb/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-vision-cta min-h-[44px] px-4 text-xs sm:text-sm flex items-center justify-center" data-i18n="dlSelfBtn">Download Self-Contained ZIP</a>
+        </div>
+        <div class="vision-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 data-i18n="dlLiteTitle" class="text-base font-bold text-white">Lightweight Portable Bundle</h3>
+              <span id="dlLiteSize" data-i18n="dlLiteBadge" class="text-[11px] font-mono text-slate-400">.NET 8 Required</span>
+            </div>
+            <p data-i18n="dlLiteDesc" class="text-xs sm:text-sm text-slate-300 mb-5">Tiny archive for PCs that already have the .NET 8 Desktop Runtime installed.</p>
+          </div>
+          <a id="dlLiteBtn" href="https://github.com/Youssseef/MouseOrb/releases/latest" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 rounded-xl border border-white/[0.12] bg-white/[0.04] hover:border-cyan-400/50 text-xs sm:text-sm font-semibold text-white flex items-center justify-center transition-colors" data-i18n="dlLiteBtn">Download Lightweight ZIP</a>
+        </div>
+      </div>
+      <div class="text-center mb-8 text-xs font-mono text-slate-400">
+        <a id="dlShaLink" href="https://github.com/Youssseef/MouseOrb/releases/latest" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">SHA256SUMS.txt</a> • <a href="https://github.com/Youssseef/MouseOrb/releases" target="_blank" rel="noopener noreferrer" data-i18n="dlAllReleases" class="text-slate-300 hover:text-white hover:underline">All GitHub Releases</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="vision-card p-5"><h4 data-i18n="step1Title" class="text-sm font-bold text-white mb-1.5">1. Extract ZIP</h4><p data-i18n="step1Desc" class="text-xs text-slate-300 leading-relaxed">Unzip to any folder. Zero installers, zero admin rights, zero registry clutter.</p></div>
+        <div class="vision-card p-5"><h4 data-i18n="step2Title" class="text-sm font-bold text-white mb-1.5">2. Launch MouseOrb.exe</h4><p data-i18n="step2Desc" class="text-xs text-slate-300 leading-relaxed">Runs quietly in your Windows system tray and lets you customize rings in VisionOS Studio.</p></div>
+        <div class="vision-card p-5"><h4 data-i18n="step3Title" class="text-sm font-bold text-white mb-1.5">3. Hold Right-Click or Alt+Q</h4><p data-i18n="step3Desc" class="text-xs text-slate-300 leading-relaxed">Summon your radial command ring anywhere on any monitor in milliseconds.</p></div>
+      </div>
+    </section>
+
+    <!-- 7b. Compact GEO / SEO FAQ -->
+    <section id="faq">
+      <div class="text-center mb-6">
+        <div data-i18n="faqEyebrow" class="text-[11px] font-mono font-bold text-cyan-400 tracking-widest uppercase mb-1.5">FAQ</div>
+        <h2 data-i18n="faqHeading" class="text-xl sm:text-2xl font-extrabold text-white">Common Questions</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="vision-card p-5"><h3 data-i18n="faq1Q" class="text-sm font-bold text-white mb-2">Is MouseOrb safe and telemetry-free?</h3><p data-i18n="faq1A" class="text-xs text-slate-300 leading-relaxed">Yes. MouseOrb is MIT open source, processes all mouse hooks locally in memory, and never collects usernames, hardware IDs, or analytics.</p></div>
+        <div class="vision-card p-5"><h3 data-i18n="faq2Q" class="text-sm font-bold text-white mb-2">Does it work across multiple monitors with different DPI?</h3><p data-i18n="faq2A" class="text-xs text-slate-300 leading-relaxed">Yes. MouseOrb uses PerMonitorV2 DPI awareness to render crisp vector rings on mixed setups like 4K (200%) + 1080p (125%) monitors.</p></div>
+        <div class="vision-card p-5"><h3 data-i18n="faq3Q" class="text-sm font-bold text-white mb-2">Do I need an installer or .NET runtime?</h3><p data-i18n="faq3A" class="text-xs text-slate-300 leading-relaxed">No installer is needed. Download the Self-Contained ZIP, unzip anywhere, and run MouseOrb.exe with zero prerequisites.</p></div>
+      </div>
+    </section>
+
+    <!-- 8. Built by Youssef Wael & SparkGen Ecosystem -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="vision-card p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 font-bold text-xs flex items-center justify-center">YW</div>
+            <div>
+              <div data-i18n="makerEyebrow" class="text-[10px] font-mono font-bold text-cyan-400 tracking-widest uppercase">ABOUT THE MAKER</div>
+              <h3 data-i18n="makerName" class="text-lg font-extrabold text-white leading-tight">Built by Youssef Wael</h3>
+            </div>
+          </div>
+          <p data-i18n="makerBio" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">Product Designer &amp; Design Engineer crafting bilingual EN/AR RTL design systems, W3C token architectures, and high-velocity tools across 35+ shipped projects.</p>
+        </div>
+        <div class="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+          <a href="https://www.youssefwael.com" target="_blank" rel="noopener noreferrer" class="glass-chip-primary"><svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>youssefwael.com</span></a>
+          <div class="flex flex-wrap items-center gap-3.5 text-xs font-medium text-slate-400">
+            <a href="https://www.linkedin.com/in/youssef-waell" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors py-2">LinkedIn</a>
+            <a href="https://github.com/Youssseef" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors py-2">GitHub</a>
+            <a href="https://www.behance.net/youssef-wael" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors py-2">Behance</a>
+            <a href="https://www.figma.com/@youssefwael" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors py-2">Figma</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="vision-card p-6 sm:p-7 flex flex-col justify-between border-indigo-500/25">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/35 text-indigo-300 flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div>
+              <div data-i18n="ecoEyebrow" class="text-[10px] font-mono font-bold text-indigo-300 tracking-widest uppercase">ECOSYSTEM</div>
+              <h3 data-i18n="ecoTitle" class="text-lg font-extrabold text-white leading-tight">Explore the SparkGen Ecosystem</h3>
+            </div>
+          </div>
+          <p data-i18n="ecoDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">MouseOrb is crafted alongside SparkGen — our AI design systems &amp; Figma plugin suite trusted by designers across 71 countries (SparkGen, SparkScan, SparkAnimate, SparkCode, SparkJobs &amp; UX Laws Arcade).</p>
+        </div>
+        <div class="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+          <a href="https://www.sparkgen.net/" target="_blank" rel="noopener noreferrer" class="glass-chip-primary"><svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="ecoBtnSpark">Visit SparkGen</span></a>
+          <div class="flex flex-wrap items-center gap-3.5 text-xs font-medium text-slate-400">
+            <a href="https://www.sparkgen.net/family" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors py-2" data-i18n="ecoBtnFamily">Explore SparkFamily</a>
+            <a href="https://www.figma.com/community/plugin/1595489854176377254/sparkgen" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors py-2" data-i18n="ecoBtnFigma">SparkGen Figma Plugin</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
-  <!-- Institutional VisionOS Glass Footer -->
-  <footer class="border-t border-white/[0.06] py-6 sm:py-8 px-4 sm:px-6 text-center text-xs text-slate-500 font-mono">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3">
-      <span class="text-[11px] sm:text-xs">MouseOrb • High-Precision Spatial Radial Gestures for Windows 11 &amp; 10</span>
-      <span class="text-slate-600 text-[10px] sm:text-xs">Built with Apple VisionOS Design Precision</span>
+  <!-- 9. Footer -->
+  <footer class="border-t border-white/[0.06] py-7 px-4 sm:px-6 text-xs text-slate-400 font-mono z-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span data-i18n="footerLeft">MouseOrb • MIT Open Source Spatial Gesture Studio for Windows 10/11</span>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://www.youssefwael.com" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400">youssefwael.com</a>
+        <a href="https://www.sparkgen.net/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400">sparkgen.net</a>
+        <a href="https://github.com/Youssseef/MouseOrb" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400">GitHub</a>
+        <span data-i18n="footerRight" class="text-slate-500">Crafted by Youssef Wael • SparkGen</span>
+      </div>
     </div>
   </footer>
 
-  <script>
-    let isArabic = false;
-
-    // Interactive simulator tap/hover updates
-    function activateSatellite(name, el) {
-      const activeText = document.getElementById("activeNodeText");
-      if (activeText) {
-        activeText.innerText = isArabic ? `محدد: ${name}` : `Focused: ${name}`;
-      }
-      if (el) {
-        document.querySelectorAll('.radial-satellite').forEach(s => s.classList.remove('active'));
-        el.classList.add('active');
-      }
-    }
-
-    // 1-Click direct download handler
-    function onDownloadClick(e) {
-      const btnText = document.getElementById("downloadBtnText");
-      if (!btnText) return;
-
-      const originalText = isArabic 
-        ? "تحميل MouseOrb لنظام ويندوز"
-        : "Download MouseOrb for Windows";
-
-      btnText.innerText = isArabic ? "جاري بدء التحميل..." : "Starting download...";
-
-      setTimeout(() => {
-        btnText.innerText = originalText;
-      }, 3000);
-    }
-
-    // Mobile copy page link helper
-    function copyPageLink(btn) {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const textSpan = document.getElementById("copyLinkBtnText");
-        if (!textSpan) return;
-        const orig = textSpan.innerText;
-        textSpan.innerText = isArabic ? "تم النسخ!" : "Copied!";
-        btn.classList.add("bg-emerald-500/20", "text-emerald-300", "border-emerald-500/40");
-        setTimeout(() => {
-          textSpan.innerText = orig;
-          btn.classList.remove("bg-emerald-500/20", "text-emerald-300", "border-emerald-500/40");
-        }, 2000);
-      }).catch(() => {
-        // Fallback for permissions
-      });
-    }
-
-    function toggleLang() {
-      isArabic = !isArabic;
-      document.documentElement.dir = isArabic ? "rtl" : "ltr";
-      document.documentElement.lang = isArabic ? "ar" : "en";
-      document.getElementById("langBtnText").innerText = isArabic ? "English" : "العربية";
-
-      document.getElementById("heroTitle").innerText = isArabic 
-        ? "أداة الإيماءات الشعاعية المكانية لنظام ويندوز" 
-        : "High-Precision Spatial Gestures for Windows";
-
-      document.getElementById("heroDesc").innerText = isArabic
-        ? "استدعِ حلقات أوامر شعاعية فائقة الاستجابة تحت المؤشر مباشرة عبر إيماءات الضغط المطول. ضاعف سرعة إنجازك في أي تطبيق بدون أدنى تأخير وبدون تثبيت في السجل."
-        : "Summon responsive radial command rings under your cursor with micro-dwell or hold gestures. Boost workflow velocity in any Windows app with zero latency and zero registry footprints.";
-
-      document.getElementById("downloadBtnText").innerText = isArabic ? "تحميل MouseOrb لنظام ويندوز" : "Download MouseOrb for Windows";
-
-      document.getElementById("downloadSubtext").innerText = isArabic
-        ? "ويندوز 11 / 10 • تشغيل محمول"
-        : "Windows 11 / 10 (64-bit) • Portable";
-
-      document.getElementById("integrityLabel").innerText = isArabic
-        ? "مفتوح المصدر (MIT) • بدون تتبع"
-        : "MIT Open Source • Zero Telemetry";
-
-      const mobileNotice = document.getElementById("mobileNoticeText");
-      if (mobileNotice) mobileNotice.innerText = isArabic ? "تطبيق مكتبي لويندوز" : "Windows desktop utility";
-
-      const copyBtn = document.getElementById("copyLinkBtnText");
-      if (copyBtn) copyBtn.innerText = isArabic ? "نسخ الرابط للحاسوب" : "Copy Link for PC";
-
-      document.getElementById("spec1Title").innerText = isArabic ? "المعمارية" : "ARCHITECTURE";
-      document.getElementById("spec1Desc").innerText = isArabic ? "تشغيل مباشر بدون تثبيت" : "Portable zero-install";
-
-      document.getElementById("spec2Title").innerText = isArabic ? "إطار العمل" : "FRAMEWORK";
-      document.getElementById("spec2Desc").innerText = isArabic ? "تسريع رسومي عبر Direct3D" : "Direct3D accelerated";
-
-      document.getElementById("spec3Title").innerText = isArabic ? "استهلاك الذاكرة" : "MEMORY FOOTPRINT";
-      document.getElementById("spec3Desc").innerText = isArabic ? "خفيف جداً في الخلفية" : "Ultra-lean background";
-
-      document.getElementById("spec4Title").innerText = isArabic ? "زمن الاستجابة" : "LATENCY";
-      document.getElementById("spec4Desc").innerText = isArabic ? "خطاف إدخال عتادي مباشر" : "Win32 Raw Input Hook";
-
-      document.getElementById("stepsHeading").innerText = isArabic ? "دليل البدء السريع في 3 خطوات" : "3-STEP QUICK START GUIDE";
-
-      document.getElementById("step1Title").innerText = isArabic ? "1. فك ضغط الحزمة" : "1. Extract Package";
-      document.getElementById("step1Desc").innerText = isArabic ? "فك ضغط الملف في أي مجلد تريده. لا يتطلب أي تثبيت أو صلاحيات مدير النظام." : "Unzip the archive to any folder on your device. Zero installers or administrative rights needed.";
-
-      document.getElementById("step2Title").innerText = isArabic ? "2. تشغيل التطبيق" : "2. Launch Executable";
-      document.getElementById("step2Desc").innerText = isArabic ? "انقر مرتين على ملف MouseOrb.exe. سيعمل التطبيق بهدوء تام في شريط المهام." : "Double-click MouseOrb.exe. It starts silently in your Windows system tray ready for input.";
-
-      document.getElementById("step3Title").innerText = isArabic ? "3. استدعاء العجلة الشعاعية" : "3. Summon Radial Wheel";
-      document.getElementById("step3Desc").innerText = isArabic ? "اضغط مطولاً بالزر الأيمن للفأرة (أو Alt+Q) في أي مكان لاستدعاء عجلة الأوامر." : "Hold Right-Click (or press Alt+Q) anywhere on screen to summon your high-speed radial orb.";
-
-      document.getElementById("activeNodeText").innerText = isArabic ? "المس أو مرر المؤشر فوق أي عقدة لمعاينة الأوامر" : "Tap or hover over any spoke node to preview actions";
-    }
-
-    // Resolve latest GitHub Release asset dynamically (graceful fallback to Releases page)
-    (async function resolveLatestRelease() {
-      try {
-        const res = await fetch("https://api.github.com/repos/Youssseef/MouseOrb/releases/latest", {
-          headers: { "Accept": "application/vnd.github+json" }
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        const assets = Array.isArray(data.assets) ? data.assets : [];
-        const zip = assets.find(a => a.name === "MouseOrb-win-x64.zip") || assets.find(a => (a.name || "").endsWith(".zip"));
-        const btn = document.getElementById("downloadMainBtn");
-        const sizeEl = document.getElementById("downloadFileSize");
-        if (zip && zip.browser_download_url && btn) {
-          btn.href = zip.browser_download_url;
-          btn.removeAttribute("target");
-          if (sizeEl && zip.size) {
-            const mb = (zip.size / (1024 * 1024)).toFixed(1);
-            sizeEl.innerText = `${data.tag_name || "Latest"} • ${mb} MB ZIP`;
-          }
-        }
-      } catch (e) {}
-    })();
-
-    // Auto-detect lang query param if present (?lang=ar)
-    if (new URLSearchParams(window.location.search).get('lang') === 'ar') {
-      toggleLang();
-    }
-  </script>
+  <script src="web/i18n.js?v=6"></script>
+  <script src="web/simulator.js?v=6"></script>
 </body>
 </html>
