@@ -83,6 +83,11 @@
             "@type": "Question",
             "name": "Do I need an installer or .NET runtime?",
             "acceptedAnswer": { "@type": "Answer", "text": "No installer is needed. Download the Self-Contained ZIP, unzip anywhere, and run MouseOrb.exe with zero prerequisites." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I disable MouseOrb inside full-screen games?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add any game or creative app (.exe) to the Application Blacklist in General Settings so MouseOrb automatically stays paused while it is focused." }
           }
         ]
       }
@@ -98,12 +103,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="web/landing.css?v=6">
+  <link rel="stylesheet" href="web/tailwind.css?v=1">
+  <link rel="stylesheet" href="web/landing.css?v=9">
 </head>
 <body class="flex flex-col relative selection:bg-cyan-500/30 selection:text-cyan-200">
   <div class="ambient-glow-1"></div>
-  <div class="ambient-glow-2"></div>
 
   <!-- 1. Sticky VisionOS Header -->
   <header class="h-[68px] bg-[#070B14]/80 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-10 flex items-center justify-between sticky top-0 z-30">
@@ -428,23 +432,68 @@
       <div class="text-center mb-8 text-xs font-mono text-slate-400">
         <a id="dlShaLink" href="https://github.com/Youssseef/MouseOrb/releases/latest" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">SHA256SUMS.txt</a> • <a href="https://github.com/Youssseef/MouseOrb/releases" target="_blank" rel="noopener noreferrer" data-i18n="dlAllReleases" class="text-slate-300 hover:text-white hover:underline">All GitHub Releases</a>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="vision-card p-5"><h4 data-i18n="step1Title" class="text-sm font-bold text-white mb-1.5">1. Extract ZIP</h4><p data-i18n="step1Desc" class="text-xs text-slate-300 leading-relaxed">Unzip to any folder. Zero installers, zero admin rights, zero registry clutter.</p></div>
-        <div class="vision-card p-5"><h4 data-i18n="step2Title" class="text-sm font-bold text-white mb-1.5">2. Launch MouseOrb.exe</h4><p data-i18n="step2Desc" class="text-xs text-slate-300 leading-relaxed">Runs quietly in your Windows system tray and lets you customize rings in VisionOS Studio.</p></div>
-        <div class="vision-card p-5"><h4 data-i18n="step3Title" class="text-sm font-bold text-white mb-1.5">3. Hold Right-Click or Alt+Q</h4><p data-i18n="step3Desc" class="text-xs text-slate-300 leading-relaxed">Summon your radial command ring anywhere on any monitor in milliseconds.</p></div>
+      <div class="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="vision-card p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-mono font-bold tracking-wider text-cyan-400">STEP 01</span>
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+          </div>
+          <h4 data-i18n="step1Title" class="text-sm sm:text-base font-bold text-white mb-1.5">1. Extract ZIP</h4>
+          <p data-i18n="step1Desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">Unzip to any folder. Zero installers, zero admin rights, zero registry clutter.</p>
+        </div>
+        <div class="vision-card p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-mono font-bold tracking-wider text-sky-400">STEP 02</span>
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <h4 data-i18n="step2Title" class="text-sm sm:text-base font-bold text-white mb-1.5">2. Launch MouseOrb.exe</h4>
+          <p data-i18n="step2Desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">Runs quietly in your Windows system tray and lets you customize rings in VisionOS Studio.</p>
+        </div>
+        <div class="vision-card p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-mono font-bold tracking-wider text-emerald-400">STEP 03</span>
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="7"/><line x1="12" y1="6" x2="12" y2="10"/></svg>
+          </div>
+          <h4 data-i18n="step3Title" class="text-sm sm:text-base font-bold text-white mb-1.5">3. Hold Right-Click or Alt+Q</h4>
+          <p data-i18n="step3Desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">Summon your radial command ring anywhere on any monitor in milliseconds.</p>
+        </div>
       </div>
     </section>
 
-    <!-- 7b. Compact GEO / SEO FAQ -->
-    <section id="faq">
-      <div class="text-center mb-6">
-        <div data-i18n="faqEyebrow" class="text-[11px] font-mono font-bold text-cyan-400 tracking-widest uppercase mb-1.5">FAQ</div>
-        <h2 data-i18n="faqHeading" class="text-xl sm:text-2xl font-extrabold text-white">Common Questions</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="vision-card p-5"><h3 data-i18n="faq1Q" class="text-sm font-bold text-white mb-2">Is MouseOrb safe and telemetry-free?</h3><p data-i18n="faq1A" class="text-xs text-slate-300 leading-relaxed">Yes. MouseOrb is MIT open source, processes all mouse hooks locally in memory, and never collects usernames, hardware IDs, or analytics.</p></div>
-        <div class="vision-card p-5"><h3 data-i18n="faq2Q" class="text-sm font-bold text-white mb-2">Does it work across multiple monitors with different DPI?</h3><p data-i18n="faq2A" class="text-xs text-slate-300 leading-relaxed">Yes. MouseOrb uses PerMonitorV2 DPI awareness to render crisp vector rings on mixed setups like 4K (200%) + 1080p (125%) monitors.</p></div>
-        <div class="vision-card p-5"><h3 data-i18n="faq3Q" class="text-sm font-bold text-white mb-2">Do I need an installer or .NET runtime?</h3><p data-i18n="faq3A" class="text-xs text-slate-300 leading-relaxed">No installer is needed. Download the Self-Contained ZIP, unzip anywhere, and run MouseOrb.exe with zero prerequisites.</p></div>
+    <!-- 7b. Editorial Split FAQ -->
+    <section id="faq" class="py-4 sm:py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-4">
+          <div data-i18n="faqEyebrow" class="text-[11px] font-mono font-bold text-cyan-400 tracking-widest uppercase mb-2">FAQ</div>
+          <h2 data-i18n="faqHeading" class="text-2xl sm:text-3xl font-extrabold text-white mb-3">Common Questions</h2>
+          <p data-i18n="faqSub" class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">Clear answers on privacy, mixed-DPI displays, and portable setup.</p>
+          <a href="https://github.com/Youssseef/MouseOrb/issues" target="_blank" rel="noopener noreferrer" class="glass-chip">
+            <span data-i18n="faqAskBtn">Open GitHub Issues</span>
+            <svg class="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8 sm:gap-y-10">
+          <div class="pb-7 border-b border-white/[0.06]">
+            <div class="text-[11px] font-mono font-bold text-cyan-400 mb-2">01</div>
+            <h3 data-i18n="faq1Q" class="text-sm sm:text-base font-bold text-white mb-2.5 leading-snug">Is MouseOrb safe and telemetry-free?</h3>
+            <p data-i18n="faq1A" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Yes. MouseOrb is MIT open source, processes all mouse hooks locally in memory, and never collects usernames, hardware IDs, or analytics.</p>
+          </div>
+          <div class="pb-7 border-b border-white/[0.06]">
+            <div class="text-[11px] font-mono font-bold text-cyan-400 mb-2">02</div>
+            <h3 data-i18n="faq2Q" class="text-sm sm:text-base font-bold text-white mb-2.5 leading-snug">Does it work across multiple monitors with different DPI?</h3>
+            <p data-i18n="faq2A" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Yes. MouseOrb uses PerMonitorV2 DPI awareness to render crisp vector rings on mixed setups like 4K (200%) + 1080p (125%) monitors.</p>
+          </div>
+          <div class="pb-7 sm:pb-0 border-b sm:border-b-0 border-white/[0.06]">
+            <div class="text-[11px] font-mono font-bold text-cyan-400 mb-2">03</div>
+            <h3 data-i18n="faq3Q" class="text-sm sm:text-base font-bold text-white mb-2.5 leading-snug">Do I need an installer or .NET runtime?</h3>
+            <p data-i18n="faq3A" class="text-xs sm:text-sm text-slate-300 leading-relaxed">No installer is needed. Download the Self-Contained ZIP, unzip anywhere, and run MouseOrb.exe with zero prerequisites.</p>
+          </div>
+          <div>
+            <div class="text-[11px] font-mono font-bold text-cyan-400 mb-2">04</div>
+            <h3 data-i18n="faq4Q" class="text-sm sm:text-base font-bold text-white mb-2.5 leading-snug">Can I disable MouseOrb inside full-screen games?</h3>
+            <p data-i18n="faq4A" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Yes. Add any game or creative app (.exe) to the Application Blacklist in General Settings so MouseOrb automatically stays paused while it is focused.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -508,7 +557,7 @@
     </div>
   </footer>
 
-  <script src="web/i18n.js?v=6"></script>
-  <script src="web/simulator.js?v=6"></script>
+  <script src="web/i18n.js?v=8"></script>
+  <script src="web/simulator.js?v=9"></script>
 </body>
 </html>

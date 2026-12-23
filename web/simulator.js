@@ -189,13 +189,12 @@ window.MouseOrbSim = {
     };
     try {
       const headers = { Accept: "application/vnd.github+json" };
-      let res = await fetch("https://api.github.com/repos/Youssseef/MouseOrb/releases/latest", { headers });
-      if (res.status === 404) {
-        res = await fetch("https://api.github.com/repos/Youssseef/MouseOrb/releases?per_page=1", { headers });
-        if (res.ok) { const arr = await res.json(); if (Array.isArray(arr) && arr.length > 0) applyRelease(arr[0]); }
-        return;
-      }
-      if (res.ok) applyRelease(await res.json());
+      const res = await fetch("https://api.github.com/repos/Youssseef/MouseOrb/releases?per_page=5", { headers });
+      if (!res.ok) return;
+      const arr = await res.json();
+      if (!Array.isArray(arr) || arr.length === 0) return;
+      const latest = arr.find((r) => !r.draft && !r.prerelease) || arr.find((r) => !r.draft);
+      if (latest) applyRelease(latest);
     } catch (_) {}
   }
 };
