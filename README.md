@@ -1,5 +1,7 @@
 # MouseOrb — Spatial Gesture Studio & Radial HUD for Windows
 
+![MouseOrb — 16-Action Radial HUD Overview](web/readme-banner.png)
+
 > A fast, free, open-source spatial radial gesture launcher for Windows — crafted with VisionOS liquid-glass aesthetics, PerMonitorV2 multi-screen precision, zero telemetry, and full bilingual parity (EN / AR RTL).
 
 **[Download & Interactive Preview (mouseorb.vercel.app)](https://mouseorb.vercel.app)** • **[GitHub Releases](https://github.com/Youssseef/MouseOrb/releases/latest)** • **[Built by Youssef Wael](https://www.youssefwael.com)** • **[SparkGen](https://www.sparkgen.net/)**
